@@ -1,0 +1,715 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.6cm,top=2.7cm,bottom=2.5cm]{geometry}
+\usepackage{amssymb,mathtools,enumitem,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Many intervals determine every unitary holomorphic conformal field theory},pdfauthor={Eli Root}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}^1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Bl}{\mathbb B}
+\newcommand{\Li}{\mathcal L}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\z}{\mathfrak z}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ty}{\tilde y}
+\newcommand{\pd}{\partial}
+\newcommand{\vev}[1]{\langle #1\rangle}
+\newcommand{\op}{\omega_\perp}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\Mod}{Mod}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+\makeatletter
+\def\ps@running{\ps@empty
+  \def\@oddhead{\footnotesize\scshape many intervals determine the theory\hfil\normalfont\footnotesize 30 December 2026}
+  \def\@evenhead{\@oddhead}
+  \def\@oddfoot{\hfil\footnotesize\thepage\hfil}\def\@evenfoot{\@oddfoot}}
+\makeatother
+\pagestyle{running}
+
+\title[]{Many intervals determine every unitary holomorphic conformal field theory}
+\author[]{Eli Root}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Many intervals determine every unitary\\[3pt] holomorphic conformal field theory}\\[9pt]
+Eli Root, Independent Researcher
+\end{center}
+\thispagestyle{running}
+\medskip
+
+\begin{quote}\small
+\textbf{Abstract.} We prove that the vacuum R\'enyi entropies of arbitrarily many intervals determine every unitary holomorphic conformal field theory in two dimensions. It is enough to know them at orders running through infinitely many powers of two. In mathematical terms, a unitary holomorphic vertex operator algebra is determined, among all such algebras with the same central charge, by its partition functions on the cyclic curves $w^n=\prod_i(z-u_i)/(z-v_i)$. The proof recovers the theory weight by weight. Many copies of a small replica surface sit inside a larger one, and networks of short intervals between the copies measure the correlators of the known fields while the unknown fields are still present. This makes it possible to subtract the known part and read off the next fields.
+
+\smallskip
+\textbf{AI use.} AI systems found, proved and cross-checked these results under the author's direction. No human expert has checked them yet.
+\end{quote}
+
+\section{Introduction}
+
+How much of a quantum field theory can be read off from the entanglement of its vacuum? In two dimensions the R\'enyi entropies of several intervals are partition functions on Riemann surfaces of higher genus \cite{CaC,CCT,CTT}. Headrick, Lawrence and Roberts asked how much of a theory these surfaces see, and gave evidence that entropies distinguish theories if enough intervals are used \cite[Section 5.2.2]{HLR}. In \cite{I} we proved that they determine every chiral theory built from an even unimodular lattice, and the Lie algebra of currents of every holomorphic theory. Here we prove that they determine every holomorphic theory.
+
+\step{The result.} A \emph{holomorphic theory} means a simple, strongly rational, unitary, holomorphic vertex operator algebra $V$ of CFT type. Strongly rational means rational, $C_2$-cofinite and self-dual, and holomorphic means that $V$ is its only irreducible module. The R\'enyi entropy of order $n$ of $N$ intervals $(u_i,v_i)$ is a partition function on the \emph{replica curve of type $(n,N)$},
+\begin{equation}\label{curve}
+ C_b:\quad w^n=\prod_{i=1}^N\frac{z-u_i}{z-v_i},\qquad b=(u_1,\dots,u_N,v_1,\dots,v_N),\qquad\text{of genus }(n-1)(N-1).
+\end{equation}
+In a chiral theory the entropies for all short intervals carry the same information as the \emph{replica function} $R_V$, the partition function normalized to $1$ for short intervals \cite[Section 2]{I}. Section~\ref{sec:tails} recalls its definition.
+
+\begin{theorem}\label{main}
+Let $V$ and $U$ be holomorphic theories with the same central charge. Suppose that for infinitely many powers of two $n$ and for every $N$ their replica functions of type $(n,N)$ are equal. Then $V$ and $U$ are isomorphic as unitary vertex operator algebras.
+\end{theorem}
+
+The proof uses infinitely many orders, and a given order need not be enough: at $n=2$ the $E_8\times E_8$ and $\mathrm{Spin}(32)/\Z_2$ theories agree for any number of intervals \cite[Theorem 1]{I}. For finitely many theories, however, one large order and one number of intervals are enough (Corollary~\ref{finite}).
+
+\step{All surfaces.} Carpi and Codogni attach to a holomorphic theory $V$ a section of a power of the Hodge bundle over the moduli space of curves \cite[Theorem 1.1]{CC}, which is its partition function on all surfaces of genus $g$. Their Reconstruction Conjecture says that two self-dual vertex operator algebras of CFT type are isomorphic if their genus $g$ partition functions $Z_{V,g}$ agree for every $g$ \cite[Conjecture 1.3]{CC}. They proved it for holomorphic lattice theories and for $c=24$ with $V_1\ne0$ \cite[Theorems 13.9 and 14.2]{CC}. For all simple unitary theories they proved that a subalgebra $\mathcal P_V\subset V$ is determined, and $V$ as a module over it \cite[Theorem 1.4]{CC}. Theorem~\ref{main} gives the following.
+
+\begin{corollary}\label{cor}
+Let $V$ and $U$ be holomorphic theories. If $Z_{V,g}=Z_{U,g}$ for every $g$, then $V$ and $U$ are isomorphic as unitary vertex operator algebras. For equal central charges it is enough that their sections over the moduli space of curves are proportional on the replica curves of type $(n,N)$, for infinitely many powers of two $n$ and all large $N$.
+\end{corollary}
+
+So the conjecture holds for two unitary holomorphic theories. Replica curves are rare: for genus $g=(n-1)(N-1)\ge3$ those of type $(n,N)$ form a family of dimension $2N-3\le2g-1$ in a moduli space of dimension $3g-3$. If all surfaces are allowed, more is known. A recent preprint of Shen announces that the partition functions in all genera determine every simple unitary vertex operator algebra, holomorphic or not \cite[Theorem 30.16]{Sh}. It also announces that for strongly rational holomorphic algebras of a given central charge one partition function of high genus is enough, without unitarity \cite[Theorem 30.1]{Sh}, and that the conjecture fails for general self-dual algebras of CFT type \cite[Theorem 30.11]{Sh}. These results use the partition functions of general surfaces, with all their moduli. Theorem~\ref{main} shows that for unitary holomorphic theories the replica surfaces alone are enough. For quantum field theories without gravitational anomaly, McNamara and Wang proved that the partition functions on all closed manifolds determine a unitary theory \cite[Theorem 1.1]{MW}. The question goes back to Friedan and Shenker \cite{FS}.
+
+\step{The main idea.} Regard the $n$ sheets of a replica curve as $n$ independent copies of the theory. A short interval ties them together by a sum of products of local fields on different sheets. The first unknown fields, of weight $r$, appear in pairs, in the coefficient of order $2r$ in the length of the interval. But this coefficient also contains products of three and more known fields, and all intervals contribute at once. Knowing the known fields abstractly does not help. One has to know their correlators in the presence of the other intervals, which contain unknown fields.
+
+We obtain these from a larger experiment (Figure~\ref{fig:batches}). Take $nM$ sheets with $M$ large. Intervals whose monodromy has order dividing $n$ split into $M$ identical copies of the smaller experiment, which we call batches. Further short intervals join the batches into networks. The vertices of a network are the correlators of known fields inside one batch, with all its unknown contents. As in \cite{I}, networks that stay connected when any two vertices are removed fix these correlators up to rotations. So the contribution of the known fields can be computed and subtracted, and what remains is the pair of new fields. This is repeated for $r=2,3,\dots$. Since a strongly rational theory is finitely generated, finitely many steps suffice.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=5pt]},
+  sh/.style={line width=.7pt,gray!75!black},
+  bg/.style={line width=1.1pt,red!65!black},
+  iv/.style={line width=1.1pt,blue!60!black},
+  vx/.style={circle,draw=red!65!black,line width=1pt,fill=white,minimum size=17pt,inner sep=0pt,font=\footnotesize}]
+ \foreach \b/\y in {1/3.3,2/2.2,3/1.1,4/0} {
+   \foreach \k in {0,.18,.36,.54} {\draw[sh] (0,\y+\k)--(6.2,\y+\k);}
+   \foreach \x in {.5,.95} {\draw[bg] (\x,\y)--(\x,\y+.54); \foreach \k in {0,.18,.36,.54} {\fill[red!65!black] (\x,\y+\k) circle (1.3pt);}}
+   \node[left,font=\footnotesize] at (-.05,\y+.27) {batch $\b$};}
+ \foreach \x/\a/\c in {1.9/3.48/2.56,2.7/3.66/1.1,3.5/3.3/.36,4.3/2.2/1.64,5.0/2.38/.18,5.7/1.28/.54}
+   {\draw[iv] (\x,\a)--(\x,\c); \fill[blue!60!black] (\x,\a) circle (1.6pt); \fill[blue!60!black] (\x,\c) circle (1.6pt);}
+ \draw[->,line width=.9pt] (6.9,1.9)--(7.9,1.9);
+ \begin{scope}[xshift=10.2cm,yshift=1.6cm]
+  \coordinate (a) at (0,1.8); \coordinate (b) at (-1.6,-.95); \coordinate (c) at (1.6,-.95); \coordinate (d) at (0,.05);
+  \draw[iv] (a)--(b) (a)--(c) (a)--(d) (b)--(c) (b)--(d) (c)--(d);
+  \node[vx] at (a) {$1$}; \node[vx] at (b) {$2$}; \node[vx] at (c) {$3$}; \node[vx] at (d) {$4$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Many small experiments inside a large one. Left: $nM$ sheets form $M$ batches of $n$ sheets. (A batch is a residue class of sheets modulo $M$, drawn together here.) The red intervals act in the same way inside every batch. The blue ones join different batches by pairs of known fields. Right: the resulting network. A vertex is a correlator of known fields in one batch, measured in the presence of the red intervals.}
+\label{fig:batches}
+\end{figure}
+
+\step{Plan.} Section~\ref{sec:tails} defines the fields that short intervals insert. Sections~\ref{sec:gluing} to~\ref{sec:positivity} prove that the replica functions determine all correlators of these fields, also for intervals of different monodromy orders. This uses the theory of conformal blocks. Sections~\ref{sec:algebra} to~\ref{sec:induction} are algebraic and contain the induction. Section~\ref{sec:sections} proves Corollary~\ref{cor}, and Section~\ref{sec:discussion} contains open questions.
+
+\section{Short intervals as local fields}\label{sec:tails}
+
+Throughout, $V$ and $U$ are holomorphic theories of the same central charge $c$, and $X$ stands for $V$ or $U$. We write $\zeta_m=e^{2\pi i/m}$. Let $\theta$ be the antilinear involution that belongs to the unitary structure of $X$ \cite[Section 5]{CKLW}. On the real form $X_\R=\{a:\theta a=a\}$ the invariant bilinear form $(\cdot,\cdot)$, normalized by $(\one,\one)=1$, is real and positive definite, and $\one,\omega\in X_\R$. For quasi-primary $a,b\in X_\R$ of weight $h$
+\begin{equation}\label{metric}
+ a_{(2h-1)}b=(-1)^h(a,b)\,\one .
+\end{equation}
+So real currents have $J(x)J'(z)\sim-(J,J')(x-z)^{-2}+[J,J'](z)\,(x-z)^{-1}$, with a minus sign. All vectors in Sections~\ref{sec:algebra} to~\ref{sec:induction} are real unless we say otherwise.
+
+\step{Tails.} For $m\ge2$ let $S_m$ be the sphere $y^m=(x+\frac12)/(x-\frac12)$ with coordinate $y$. Over $\xi:=1/x=0$ it has the points $y=\zeta_m^j$, $j\in\Z/m$, with local coordinate $\xi$. The vacuum correlator with states of $X$ at these points is a linear functional on $X^{\otimes m}$. Let $m$ divide $n$. The group $\Z/n$ is the union of $n/m$ cosets of the subgroup $H_m$ of order $m$. Put one copy of $S_m$ on each coset, so that the point $y=\zeta_m^j$ of the copy $k$ belongs to the sheet $k+\frac nm j$. The product of the correlators is a functional on $X^{\otimes n}$, and the bilinear form turns it into a series $\sum_s\U^X_{m,s}$ with $\U^X_{m,s}\in X^{\otimes n}$ of weight $s$ and $\U^X_{m,0}=\one$. We call
+\[
+ \U^X_{n,m}(t)=\sum_st^s\,\U^X_{m,s}
+\]
+the \emph{tail} of order $m$ on $n$ sheets, and the fields $\U^X_{m,s}$, $m\mid n$, $m\geq2$, the \emph{raw fields}. The same construction applies to every vertex operator algebra with a nondegenerate invariant form, normalized by $(\one,\one)=1$. The \emph{replica function} of type $(n,N)$ is the vacuum expectation value in $X^{\otimes n}$
+\[
+ R_X(t,z)=\vev{\U^X_{n,n}(t_1;z_1)\cdots\U^X_{n,n}(t_N;z_N)},
+\]
+where $z_i$ is the position of the field. It is a power series in $t$ whose coefficients are rational functions of the distinct centres $z_i$. It describes the curve \eqref{curve} with $u_i=z_i-\frac{t_i}2$ and $v_i=z_i+\frac{t_i}2$. The result of the next three sections is the following.
+
+\begin{theorem}\label{interface}
+Let $n$ be a power of two, let $m_1,\dots,m_k\ge2$ be divisors of $n$, equal or different, and put $N=\sum_in/m_i$. If $V$ and $U$ have the same replica function of type $(n,N)$, then for all distinct $p_1,\dots,p_k\in\C$
+\begin{equation}\label{joint}
+ \vev{\U^V_{n,m_1}(t_1;p_1)\cdots\U^V_{n,m_k}(t_k;p_k)}
+ =\vev{\U^U_{n,m_1}(t_1;p_1)\cdots\U^U_{n,m_k}(t_k;p_k)}
+\end{equation}
+as power series in $t$. So if the replica functions of type $(n,N)$ agree for every $N$, then all correlators of raw fields on $n$ sheets agree.
+\end{theorem}
+
+\section{Conformal blocks and the comparison of two theories}\label{sec:gluing}
+
+\step{Published results.} Let $C$ be a compact Riemann surface, possibly disconnected, with distinct marked points $x_1,\dots,x_k$, at least one on each component, and local coordinates $\eta_i$ with $\eta_i(x_i)=0$.
+A \emph{block} is a linear functional $\varphi$ on $X^{\otimes k}$ that vanishes on $\sum_i\Res_{\eta_i=0}Y_i(\sigma,\eta_i)w$ for all $w$ and all meromorphic one-forms $\sigma$ on $C$ with values in the sheaf of vertex algebras and with poles only at the marked points \cite{G,GZ}. Here $Y_i$ acts on the $i$-th factor. A change of coordinate acts by the operators $U(\gamma)$ built from $L_0,L_1,\dots$, which fix $\one$. All modules here are $X$ itself, so $L_0$ has integral eigenvalues and no logarithms or fractional powers occur.
+
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item \emph{Sewing.} \cite[Theorems 11.3 and 13.1]{G}, \cite[Theorem 4.9]{GZ}. Let $\widetilde C$ have marked points as above and further pairs of points $p_e,p_e'$ with coordinates $u_e,v_e$. Suppose that $|u_e|<r_e$ and $|v_e|<\rho_e$ are pairwise disjoint discs without marked points. For a block $\psi$ on $\widetilde C$ put
+\[
+ \nu(q)(w)=\psi\Bigl(w\otimes\bigotimes_eK(q_e)\Bigr),\qquad K(q)=\sum_a q^{\wt a}\,a\otimes a^\vee .
+\]
+This series converges absolutely and locally uniformly for $|q_e|<r_e\rho_e$. If all $q_e\ne0$, it is a block on the surface obtained by gluing with $u_ev_e=q_e$. It is holomorphic in $q$ and in parameters of $(\widetilde C,\psi)$. Only $C_2$-cofiniteness is needed.
+\item \emph{Rank one.} The space of blocks of a holomorphic theory on every connected pointed surface has dimension one. In a holomorphic family these lines form a holomorphic line bundle, compatible with base change. For algebraic coinvariants the first statement is \cite[Example 2.5.2]{DGT2}. In the analytic setting it follows from \cite[Theorem 12.1]{G} (sewing is bijective on blocks for rational $C_2$-cofinite $V$ with $V_0=\C\one$) and \cite[Theorem 3.13]{GZ} (the dimension is locally constant and the blocks form a vector bundle). Indeed, on $(\PP;0)$ a block kills $a_{(k)}w$ for quasi-primary $a$ of weight $h\ge1$ and $k\le2h-2$. So it kills $a=a_{(-1)}\one$ and the image of $L_{-1}=\omega_{(0)}$, hence all positive weights. The projection to $V_0$ is a block, so the dimension is one. Then add marked points by (P3), sew handles, and use that the moduli space of pointed curves is connected.
+\item \emph{Propagation.} \cite[Theorem 7.1, Corollaries 7.4 and 7.5]{G2}. Let $x$ be a further point of $C$. Each block $\varphi$ extends uniquely to a block with $x$ as a further marked point whose value on $\one\otimes w$ is $\varphi(w)$. For $x$ near $x_i$, with the coordinate $\eta_i-\eta_i(x)$ at $x$, its value on $a\otimes w$ is $\varphi(Y_i(a,\eta_i(x))w)$. It is holomorphic in families.
+\item \emph{Moduli of curves, for Section~\ref{sec:sections} only.} For $g\ge3$ the mapping class group $\Mod_g$ is perfect (Powell, see \cite[Theorem 5.1]{Ko}), and every holomorphic function on the coarse moduli space $M_g$ is constant. For $g\ge4$ see \cite[Theorem 3.4]{FPT} (numbering of arXiv version 4). In general, $M_g$ is a normal variety, and it is open in the normalization of its Satake compactification, a normal projective variety. The complement has codimension at least $2$ for $g\ge3$ \cite[Section 1]{Ki}. So a holomorphic function on $M_g$ extends to a compact connected normal space.
+\end{enumerate}
+
+By (P3) we may add or remove marked points that carry the vacuum. So the line of blocks on a connected surface $C$ does not depend on the marked points. We call it $\Bl_X(C)$. The \emph{vacuum value} $\varphi(\one)$ of $\varphi\in\Bl_X(C)$ depends neither on the marked points nor on the coordinates.
+
+\step{The stress tensor.} For a block $\varphi$, a point $x$ that is not marked, and a coordinate $\eta$ near $x$, let $\vev{T_\eta(x)w}$ be the value of the extended block on $\omega\otimes w$, where $x$ has the coordinate $\eta-\eta(x)$. Let $\{f,\eta\}=\frac{f'''}{f'}-\frac32\bigl(\frac{f''}{f'}\bigr)^2$. Then
+\begin{equation}\label{T}
+ \vev{T_{\eta'}w}=\Bigl(\frac{d\eta}{d\eta'}\Bigr)^2\vev{T_\eta w}+\frac c{12}\{\eta,\eta'\}\,\varphi(w).
+\end{equation}
+Fix a projective structure $P$ on $C$ and let $\{P,\eta\}$ be $\{f,\eta\}$ for a chart $f$ of $P$. By \eqref{T}
+\begin{equation}\label{Q}
+ Q_{\varphi,w}=\Bigl(\vev{T_\eta w}-\frac c{12}\{P,\eta\}\,\varphi(w)\Bigr)d\eta^2
+\end{equation}
+is a holomorphic quadratic differential on $C$ away from the marked points. For a germ $h\,\pd_{\eta_i}$ of a meromorphic vector field at $x_i$ put $D_i(h)=\Res_{\eta_i=0}h\,Y_i(\omega,\eta_i)\,d\eta_i$. For $h=\eta_i^{m+1}$ this is $L_m$ on the $i$-th factor.
+
+\step{The relative connection.}
+
+For $c\ne0$ the connection of this section is the flat connection of \cite[Theorem 5.3.3]{G3}, for the theory $V$ with $U$ as the auxiliary theory. We include the proofs.
+
+Let $\pi\colon\mathcal C\to W$ be a holomorphic family of connected compact Riemann surfaces with marked sections $x_i$ and coordinates $\eta_i$. A \emph{lift} of a vector field $y$ on $W$ is a meromorphic vector field $\ty$ on $\mathcal C$ over $y$ with poles only at the marked points. Lifts exist if $W$ is small and Stein. Near $x_i$ write $\ty=y+h_i\,\pd_{\eta_i}$, where $y$ now acts at fixed $\eta_i$. For a holomorphic family $\varphi$ of blocks and a constant vector $w$ put
+\begin{equation}\label{conn}
+ (\nabla_y\varphi)(w)=y\bigl(\varphi(w)\bigr)+\sum_i\varphi\bigl(D_i(h_i)w\bigr).
+\end{equation}
+
+\begin{lemma}\label{connection}
+\textup{(a)} $\nabla_y\varphi$ is a family of blocks.
+\textup{(b)} Another lift changes $\nabla_y$ by a function on $W$ that depends only on $c$ and the geometry. The same holds for the curvature of $\nabla$.
+\textup{(c)} So $\Li:=\Bl_V\otimes\Bl_U^{-1}$ has a flat holomorphic connection $\nabla^{\Li}$, which does not depend on the lifts. If $\varphi_V,\varphi_U$ are local frames, its form with respect to $\varphi_V\otimes\varphi_U^{-1}$ is
+\begin{equation}\label{alpha}
+ \alpha(y)=\frac{\nabla_y\varphi_V}{\varphi_V}-\frac{\nabla_y\varphi_U}{\varphi_U}
+ =y\log\frac{\varphi_V(\one)}{\varphi_U(\one)}+\sum_i\Res_{x_i}h_i\Delta,
+\end{equation}
+where the second expression holds where both vacuum values are non-zero, and $\Delta$ is the holomorphic quadratic differential $\bigl(\vev{T_\eta\one}_V/\varphi_V(\one)-\vev{T_\eta\one}_U/\varphi_U(\one)\bigr)d\eta^2$ on the whole surface.
+\textup{(d)} If the vacuum values of $V$ and $U$ are not identically zero on any open subset of $W$, then $\nabla^{\Li}$ does not depend on the marked points and coordinates, and it is compatible with pullback to such families.
+\end{lemma}
+
+\begin{proof}
+(a) This is \cite[Theorem 2.23]{GZ}. Here is the reason. Let $\sigma$ be a local family of forms as in the definition of blocks, equal to $f\,d\eta$ in a coordinate, and let $\mathcal L\sigma$ be its Lie derivative along $\ty$. In coordinates $\ty=y+h\,\pd_\eta$ and $\mathcal Lf=yf+\pd_\eta(hf)-\sum_{k\ge1}\frac1{k!}(\pd_\eta^kh)L_{k-1}f$. By the commutator formula $[D(h),\Res Y(f,\eta)d\eta]=\Res Y(yf-\mathcal Lf,\eta)d\eta$. Write $\sigma\cdot w$ for the residue action. Then $0=y(\varphi(\sigma\cdot w))$ gives
+\[
+ (\nabla_y\varphi)(\sigma\cdot w)=-\varphi\bigl((y\sigma)\cdot w\bigr)+\varphi\bigl(D(h)\,\sigma\cdot w\bigr)
+ =-\varphi(\mathcal L\sigma\cdot w)+\varphi(\sigma\cdot D(h)w)=0,
+\]
+since $\mathcal L\sigma$ is again such a form. Every form on a fibre extends to nearby fibres \cite[Section 5]{G}.
+
+(b) Two lifts differ by a vertical field $\theta$, given by $h_i\pd_{\eta_i}$ near $x_i$. The residues of the one-form $\theta\,Q_{\varphi,w}$ add up to zero, so by \eqref{Q}
+\[
+ \sum_i\varphi(D_i(h_i)w)=\frac c{12}\sum_i\Res_{x_i}h_i\{P,\eta_i\}d\eta_i\;\varphi(w).
+\]
+For the curvature let $h,k$ belong to lifts of $y_1,y_2$. From \eqref{conn} and $[D(h),D(k)]=-D(hk'-h'k)+\frac c{12}\Res h'''k\,d\eta$ one gets
+\[
+ \bigl([\nabla_{y_1},\nabla_{y_2}]\varphi\bigr)(w)=[y_1,y_2](\varphi(w))+\varphi(D(y_1k-y_2h+hk'-h'k)w)+\frac c{12}\sum_i\Res k_i'''h_i\,d\eta_i\;\varphi(w).
+\]
+The first two terms are $\nabla_{[y_1,y_2]}$ for the lift $[\ty_1,\ty_2]$. Another lift of $[y_1,y_2]$ adds a scalar as before.
+
+(c) The scalars in (b) are the same for $V$ and $U$ and cancel in $\nabla^{\Li}$. Taking $w=\one$ gives \eqref{alpha}. The Schwarzian terms of \eqref{T} cancel in $\Delta$, and $Y_i(\omega,\eta_i)\one$ has no pole, so $\Delta$ is holomorphic everywhere.
+
+(d) In \eqref{alpha} the sum of residues does not change if a $h_i\pd_{\eta_i}$ changes by a regular germ. This is the effect of moving marked points, of new coordinates, and of new marked points with a lift that is regular there. It is the pairing of $\Delta$ with the class of $(h_i\pd_{\eta_i})$ in $H^1(C,\Theta_C)$, which is functorial. So the connections agree on a dense open set, hence everywhere.
+\end{proof}
+
+\step{Matched pairs.} Let $\varphi_V,\varphi_U$ be nowhere zero holomorphic families of blocks over $W$. We call $(\varphi_V,\varphi_U)$ a \emph{matched pair} if $\varphi_V\otimes\varphi_U^{-1}$ is flat, that is, $\alpha=0$.
+
+\begin{lemma}\label{sewn}
+Let $\widetilde C$, $\psi_V,\psi_U$ be as in \textup{(P1)}. Divide the pairs $e$ into groups, and let all $q_e$ in the group $\beta$ be equal to one parameter $s_\beta$. Let $\nu_V(s),\nu_U(s)$ be the sewn blocks on the surfaces $C_s$, and suppose that $C_s$ is connected. On the part of the punctured polydisc $\{0<|s_\beta|<\min_{e\in\beta}r_e\rho_e\}$ where both are non-zero, $(\nu_V,\nu_U)$ is a matched pair.
+\end{lemma}
+
+\begin{proof}
+Up to the notation this is \cite[Theorem 4.11]{GZ}, see also \cite[(13.6)]{G}. We give the argument, because everything rests on the fact that the scalar is the same for both theories. Let $E=s_\beta\pd_{s_\beta}$ and let $\nu=\nu_X$. Choose radii with $|s_{\beta(e)}|/\rho_e<\epsilon_e<r_e$, and cut $C_s$ along the circles $|u_e|=\epsilon_e$. The pieces are $\widetilde C$ minus the discs $|u_e|<\epsilon_e$ and $|v_e|<|s_{\beta(e)}|/\epsilon_e$.
+
+\emph{Derivative.} Since $EK(s_\beta)=(L_0\otimes1)K(s_\beta)$ and $L_0=\Res_{u=0}u\,Y(\omega,u)du$,
+\begin{equation}\label{E}
+ E\bigl(\nu(w)\bigr)=\sum_{e\in\beta}\frac1{2\pi i}\oint_{|u_e|=\epsilon_e}u_e\,\vev{T_{u_e}w}_\nu\,du_e .
+\end{equation}
+Here we used that inserting $\omega$ at a point $x$ of a piece before sewing gives the extension of $\nu$ to $x$. Both are blocks on $C_s$ with the additional point $x$, by (P1), and they agree on $\one\otimes w$, so (P3) applies. If $x$ lies in the disc $|u_e|<r_e$, use (P1) with $r_e$ replaced by $|u_e(x)|\ge\epsilon_e>|s_{\beta(e)}|/\rho_e$, and similarly for $v_e$.
+
+\emph{Lift.} Let $\tilde E$ be a lift of $E$ to the family $C_s$, locally in $s$. On each piece the family is a product. So $E$ has a trivial lift $E_0$ on each piece, and $\tilde E-E_0=:h$ is a vertical holomorphic field on the piece with poles only at the marked points $x_i$. At $x_i$ it is the field $h_i\pd_{\eta_i}$ in \eqref{conn}. On the neck $e$ let $h^u$ and $h^v$ be the fields coming from the two sides. The trivial lift on the $u$-side fixes $u_e$, the one on the $v$-side fixes $v_e=s/u_e$. So
+\begin{equation}\label{jump}
+ h^u-h^v=\begin{cases}u_e\,\pd_{u_e},&e\in\beta,\\0,&e\notin\beta.\end{cases}
+\end{equation}
+
+\emph{Residues.} Fix a projective structure $P$ on $\widetilde C$. On each piece $Q_{\nu,w}$, formed with $P$, is holomorphic away from the $x_i$. So the integrals of $h\,Q_{\nu,w}$ around the $x_i$ and the removed discs, counterclockwise in the coordinate of the disc, have sum zero. Add this over all pieces. The coordinates $u_e$ and $v_e=s/u_e$ are related by a M\"obius map, so $\vev{T_{u}w}du^2=\vev{T_vw}dv^2$ on the neck by \eqref{T}, and counterclockwise in $v_e$ is clockwise in $u_e$. With \eqref{jump} and \eqref{E} the result is
+\[
+ \sum_i\nu(D_i(h_i)w)+E(\nu(w))=\kappa\,\nu(w),
+\]
+where
+\[
+ \kappa=\frac c{12}\Bigl(\sum_i\Res_{x_i}h_i\{P,\eta_i\}d\eta_i+\sum_e\frac1{2\pi i}\Bigl(\oint h^u\{P,u_e\}du_e+\oint h^v\{P,v_e\}dv_e\Bigr)\Bigr).
+\]
+The left side is $(\nabla_E\nu)(w)$. The scalar $\kappa$ depends on $c$, on the gluing data, on $\tilde E$ and on $P$. It does not depend on the theory, on $\psi$ or on $w$. So $\alpha(E)=0$ for every $\beta$, and these fields span the tangent space.
+\end{proof}
+
+\section{Cyclic charts}\label{sec:charts}
+
+Let $\B\subset\C^{2N}$ be the space of all $b=(u_1,\dots,v_N)$ with $2N$ distinct entries. It is connected. The curve $C_b$ of \eqref{curve} is connected, because a branch point is totally ramified. Over $z=\infty$ it has the $n$ points $\infty_j$ with $w=\zeta_n^j$, $j\in\Z/n$, and $1/z$ is a local coordinate at each of them. We now describe degenerations of these curves.
+
+\step{Data.} A \emph{cyclic chart} of type $(n,N)$ is a finite rooted tree with the following decoration. Each vertex $\alpha$ carries a sphere $P_\alpha$ with coordinate $X_\alpha$ and a finite set of \emph{leaves}. A leaf $l$ at $\alpha$ is a point of $\C\subset P_\alpha$ with a charge $\eps_l=\pm1$. Each vertex $\alpha$ other than the root $o$ has an attaching point $p_\alpha\in\C$ on the sphere of its parent. On each $P_\alpha$ the leaves and the attaching points of the children are distinct. There are $N$ leaves of each charge. The \emph{charge} $k_\alpha$ of a vertex is the sum of $\eps_l$ over the leaves at $\alpha$ and at its descendants. Let $r_\alpha$ be the order of $k_\alpha$ in $\Z/n$. The chart has one parameter $s_\alpha$ for each $\alpha\ne o$, and we put $T_\alpha=s_\alpha^{r_\alpha}$.
+
+\step{Base.} Glue $P_\alpha$ to its parent $P_{\alpha'}$ by $(X_{\alpha'}-p_\alpha)\cdot X_\alpha^{-1}=T_\alpha$, that is, $X_{\alpha'}=p_\alpha+T_\alpha X_\alpha$. The result is $\PP$ with coordinate $z=X_o$. A leaf $l$ at the end of the path $o,\alpha_1,\dots,\alpha_h$ sits at
+\begin{equation}\label{b}
+ b_l(s)=p_{\alpha_1}+T_{\alpha_1}\bigl(p_{\alpha_2}+T_{\alpha_2}(\cdots+T_{\alpha_h}l)\bigr).
+\end{equation}
+For small $s$ with all $s_\alpha\ne0$ these points are distinct. Ordering the leaves of each charge gives a holomorphic map $s\mapsto b(s)\in\B$.
+
+\step{Covers.} Let $C_\alpha\to P_\alpha$ be the smooth compact $n$-sheeted cover
+\begin{equation}\label{piece}
+ w_\alpha^n=\prod_{l\text{ at }\alpha}(X_\alpha-l)^{\eps_l}\prod_{\beta\text{ child of }\alpha}(X_\alpha-p_\beta)^{k_\beta}
+\end{equation}
+(normalized, possibly disconnected), with the action $w_\alpha\mapsto\zeta_nw_\alpha$ of the generator $\tau$ of $\Z/n$. Over the attaching point $p_\beta$ of a child, $C_\alpha$ has $n/r_\beta$ points of ramification index $r_\beta$, with local coordinate $u$, $u^{r_\beta}=X_\alpha-p_\beta$. Over $X_\beta=\infty$, $C_\beta$ has $n/r_\beta$ points of index $r_\beta$, with local coordinate $v$, $v^{r_\beta}=X_\beta^{-1}$. A small counterclockwise loop around $p_\beta$ in $P_\alpha$ multiplies $w_\alpha$ by $\zeta_n^{k_\beta}$. A large counterclockwise loop in $P_\beta$ multiplies $w_\beta$ by $\zeta_n^{k_\beta}$. So the stabilizer of a point over $p_\beta$ is generated by $\tau^{k_\beta}$, which acts by $u\mapsto\zeta_{r_\beta}u$. The same element fixes the points over $X_\beta=\infty$ and acts by $v\mapsto\zeta_{r_\beta}^{-1}v$. Choose one point with a coordinate $u$ over $p_\beta$ and one point with a coordinate $v$ over $X_\beta=\infty$, and glue them by $uv=s_\beta$. This is invariant under the stabilizer. So we can glue all $n/r_\beta$ pairs by the translates under $\Z/n$, all with the same parameter $s_\beta$.
+
+\begin{lemma}\label{geometry}
+For small $s$ with all $s_\alpha\neq0$ the glued surface is isomorphic to $C_{b(s)}$, by an isomorphism that takes the point $w_o=\zeta_n^j$ over $X_o=\infty$ to $\infty_{j}$ and is holomorphic in $s$.
+\end{lemma}
+
+\begin{proof}
+On the necks $(X_\alpha-p_\beta)X_\beta^{-1}=(uv)^{r_\beta}=T_\beta$. So the glued surface $C_s$ maps to the glued base $\PP$, the group $\Z/n$ acts, and the quotient is $\PP$. The branch points are the $b_l(s)$, and a small counterclockwise loop around $b_l(s)$ acts as $\tau^{\eps_l}$. So $C_s$ is totally ramified over $b_l(s)$ and connected. By Kummer theory $C_s$ is given by a function $\tilde w$ with $\tau^*\tilde w=\zeta_n\tilde w$ and $\tilde w^n\in\C(z)$. The divisor of $\tilde w^n$ is $\sum\eps_l b_l(s)$ modulo $n$, and the divisor of degree zero that remains is $n$ times a principal divisor. After multiplication of $\tilde w$ by a rational function of $z$ and a constant, $\tilde w^n=\prod(z-b_l(s))^{\eps_l}$ and $\tilde w=1$ at the point $w_o=1$ over $\infty$. So $\tilde w=w$. This function depends holomorphically on $s$, and equivariance gives the statement about the points over $\infty$.
+\end{proof}
+
+\step{Example.} Let $n=4$. A short interval whose monodromy has order $2$ has the charges $2$ and $-2$ at two points of a sphere $P_\beta$. These are the attaching points of two further spheres, each with two leaves of the same charge. The cover of $P_\beta$ consists of two spheres, the covers of the other two are the tori $w^4=X(X-1)$ and $w^{-4}=X(X-1)$, and each torus is joined to the cover of $P_\beta$ at two points. Smoothing it gives a replica curve in which both pairs of end points of equal charge lie close together.
+
+\step{Sewn vacuum functions.} Every component of $C_o$ contains some of the $n$ points over $X_o=\infty$. These are marked points, with coordinate $1/X_o$. On every other component of the $C_\alpha$ choose one auxiliary marked point, away from the discs. Choose a non-zero block $\psi_X$ on the disjoint union of the $C_\alpha$, a product of blocks of the components. Sew by (P1) with the parameters $s_\alpha$, and insert $\one$ at the auxiliary points. By Lemma~\ref{geometry} this gives a holomorphic family $\nu_X(s)$ of blocks on $C_{b(s)}$ with the marked points $\infty_j$ and the coordinates $1/z$. The \emph{sewn vacuum function} is $\Lambda_X(s)=\nu_X(s)(\one)$. It is holomorphic near $s=0$, also where some $s_\alpha=0$, and $\Lambda_X(0)=\psi_X(\one)$, because only $a=\one$ has weight $0$. Another choice of $\psi_X$ multiplies it by a constant.
+
+\step{The short-interval chart.} Let the root have no leaves and $N$ children with attaching points $z_i$ and parameters $t_i$, each with the leaves $-\frac12$ (charge $1$) and $\frac12$ (charge $-1$). Then $k_i=0$ and $r_i=1$, the cover of the root is $n$ spheres, and the cover of each child is $S_n$. Take for $\psi_X$ the vacuum correlators. Contracting with $K(t_i)$ inserts $\U^X_{n,n}(t_i)$ at $z_i$, so $\Lambda_X=R_X$. Let $\mu_X(t,z)$ be the family of blocks in this chart. It is defined for small $t$, locally uniformly in the distinct centres $z$, and is holomorphic in $(t,z)$, also at $t_i=0$.
+
+\begin{theorem}\label{charts}
+Suppose that $V$ and $U$ have the same replica function of type $(n,N)$. Take any cyclic chart of type $(n,N)$ with sewn vacuum functions $\Lambda_V(s),\Lambda_U(s)$. Then there is a constant $K\ne0$ with $\Lambda_V(s)=K\Lambda_U(s)$. In particular, if $\Lambda_V(0)\Lambda_U(0)\ne0$, then $\Lambda_V(s)/\Lambda_V(0)=\Lambda_U(s)/\Lambda_U(0)$.
+\end{theorem}
+
+The rest of this section proves the theorem.
+
+
+\step{Explicit lifts over $\B$.} Take the family $C_b$, $b\in\B$, with marked points $\infty_j$ and coordinates $1/z$. Let $y$ be a vector field on $\B$ that moves the branch points with velocities $y(b_l)$. Let $a(z)$ be a polynomial in $z$, with coefficients holomorphic in $b$, such that $a(b_l)=y(b_l)$ for all $l$. Then $y+a(z)\pd_z$ is tangent to the branch locus. It lifts to the curves $C_b$. Near a branch point $w^{\pm1}$ is a coordinate, and $(y+a\pd_z)\log w=\frac1n\sum_l\eps_l\frac{a(z)-y(b_l)}{z-b_l}$ is holomorphic. So the lift has poles only at the points $\infty_j$, as required.
+
+\begin{lemma}\label{centres}
+For small $t$ with all $t_i\ne0$, $(\mu_V,\mu_U)$ is a matched pair as a family over an open set of $\B$, that is, also in the directions of the centres.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha$ be the form \eqref{alpha} for $\mu_V\otimes\mu_U^{-1}$. Lemma~\ref{sewn} gives $\alpha(t_i\pd_{t_i})=0$. Since $d\alpha=0$, the coefficient $A_k=\alpha(\pd_{z_k})$ satisfies $t_i\pd_{t_i}A_k=\pd_{z_k}\alpha(t_i\pd_{t_i})=0$. So $A_k$ depends only on $z$, and we can compute it in the limit $t\to0$. For $\pd_{z_k}$ we need $a(u_k)=a(v_k)=1$ and $a=0$ at the other branch points. Put $\pi(z)=\prod_{i\ne k}(z-u_i)(z-v_i)$ and take $a=\pi\ell$, where $\ell$ is the linear function that equals $1/\pi$ at $u_k$ and $v_k$. Its coefficients are holomorphic in $(t,z)$ also at $t=0$. With $w=\one$ we get from \eqref{conn}
+\[
+ A_k=\frac{\pd_{z_k}\mu_V(\one)+\mu_V(D(a)\one)}{\mu_V(\one)}-\frac{\pd_{z_k}\mu_U(\one)+\mu_U(D(a)\one)}{\mu_U(\one)},
+\]
+where $D(a)$ is a finite combination of the operators $L_m$ on the factors, with coefficients holomorphic at $t=0$. For $t\to0$ we have $\mu_X(\one)\to1$ and $\pd_{z_k}\mu_X(\one)\to0$, and $\mu_X$ tends to the product of the vacuum functionals of $n$ spheres with one marked point each. These vanish on $L_m\one$ for all $m$. So $A_k=0$.
+\end{proof}
+
+\begin{lemma}\label{transport}
+Suppose that $\mu_V(\one)=\mu_U(\one)$ for a matched pair over a non-empty open set $W_0\subset\B$. Let $f\colon W\to\B$ be a holomorphic map from a connected complex manifold and $(\nu_V,\nu_U)$ a matched pair for the family $f^*C$. Then there is a constant $K\ne0$ with $\nu_V(\one)=K\,\nu_U(\one)$ on $W$.
+\end{lemma}
+
+\begin{proof}
+Let $\widetilde\B$ be the universal covering of $\B$. The flat section $\mu_V\otimes\mu_U^{-1}$, given on a small open subset of $\widetilde\B$ over $W_0$, extends to a flat, nowhere zero section $\sigma$ of $\Li$ on $\widetilde\B$. Locally $\sigma=\varphi_V\otimes\varphi_U^{-1}$, and the pair $(\varphi_V,\varphi_U)$ is unique up to multiplication of both by the same function. So the condition $\varphi_V(\one)=\varphi_U(\one)$ makes sense at each point of $\widetilde\B$. It is given by holomorphic equations. It holds on a non-empty open set and $\widetilde\B$ is connected, so it holds everywhere, also at zeros of the vacuum values. Lift $f$ to a map $\tilde f\colon\widetilde W\to\widetilde\B$ of universal coverings. By \eqref{conn} with pulled-back lifts, $\tilde f^*\sigma$ is flat, and so is $\nu_V\otimes\nu_U^{-1}$. So $\nu_V\otimes\nu_U^{-1}=K\tilde f^*\sigma$ with a constant $K\ne0$. Hence $(K^{-1}\nu_V,\nu_U)$ represents $\tilde f^*\sigma$, and $K^{-1}\nu_V(\one)=\nu_U(\one)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{charts}]
+Lemma~\ref{centres} gives a matched pair over an open set of $\B$, and $\mu_V(\one)=R_V=R_U=\mu_U(\one)$ there. Let $W$ be a small punctured polydisc $\{0<|s_\alpha|<\epsilon\}$ of the given chart, $f(s)=b(s)$. Sewing is injective on blocks if all parameters are non-zero, by \cite[Theorem 12.1]{G} applied to one pair of points after the other. So the blocks $\nu_X(s)$ are non-zero on $W$. By Lemma~\ref{sewn} they form a matched pair. Here the auxiliary marked points may be left out: choose the lift $\tilde E$ with poles only at the points $\infty_j$. Then $h_i$ is regular at an auxiliary point, where only operators $L_m$ with $m\ge-1$ occur, and they kill $\one$. Lemma~\ref{transport} gives $\Lambda_V(s)=K\Lambda_U(s)$ on $W$, and by continuity at $s=0$. If $\Lambda_U(0)\ne0$, then $K=\Lambda_V(0)/\Lambda_U(0)$.
+\end{proof}
+
+\section{Vacuum values that are not zero}\label{sec:positivity}
+
+A vacuum value can vanish. For example, a theory with $c=24$ and $\dim V_1=744$ has character $\frac1q(1+744q+\cdots)=j$, which vanishes at $\tau=e^{2\pi i/3}$. That torus is the piece $y^3=X(X-1)$, which occurs if one splits the charge $2$ for $n=3$. The next lemma excludes this for even $m$.
+
+\begin{lemma}\label{positive}
+Let $V$ be a holomorphic theory and $C$ the curve $y^2=\prod_{i=1}^{2h+2}(x-a_i)$ with distinct real $a_i$. Then every non-zero block on $C$ has a non-zero vacuum value. The same holds for $y^m=X(X-1)$ with $m\ge2$ even.
+\end{lemma}
+
+\begin{proof}
+Let $a_1<\dots<a_{2h+2}$, let $I_k=[a_{2k-1},a_{2k}]$ for $1\le k\le h+1$, and $\Omega=\PP\setminus\bigcup I_k$. A loop around $I_k$ encircles two branch points, so $C$ is trivial over $\Omega$. It consists of two copies $\Omega_1,\Omega_2$ of $\Omega$, glued crosswise along the slits. With the midpoint $c_k$ and the length $\ell_k$ of $I_k$,
+\[
+ x=c_k+\tfrac{\ell_k}4(\omega_k+\omega_k^{-1})
+\]
+maps $\{|\omega_k|>1\}$ onto $\PP\setminus I_k$. Fill the hole of $\Omega$ at $I_k$ by a disc: glue the disc $\{|\omega|<\rho\}$, $\rho>1$, to $\Omega$ along $1<|\omega|<\rho$ by $\omega=\omega_k$. For $\rho$ close to $1$ this gives a compact surface $S$ of genus $0$ with $h+1$ disjoint coordinate discs $|\omega_k|<\rho$. Near the slit $I_k$ the curve $C$ is an annulus $\rho^{-1}<|\omega|<\rho$ with $x=c_k+\frac{\ell_k}4(\omega+\omega^{-1})$. The part $|\omega|>1$ lies in $\Omega_1$ and has $\omega_k=\omega$. The part $|\omega|<1$ lies in $\Omega_2$ and has $\omega_k=\omega^{-1}$. So $C$ is obtained from two copies of $S$ by gluing the $h+1$ pairs of discs with $\omega_k\omega_k'=1$. Since $1<\rho^2$, (P1) applies with $q_k=1$. Put a marked point with the vacuum at $x=\infty$ on each copy.
+
+Let $A\colon V^{\otimes(h+1)}\to\C$ be the vacuum correlator on $S$ with states at $\omega_k=0$ in the coordinates $\omega_k$. The sewn block on $C$ has the vacuum value $F=\sum_eA(e)A(e^\vee)$, where $e$ runs over a homogeneous basis of $V^{\otimes(h+1)}$. Since $V$ is unitary, it has an invariant scalar product $(\cdot|\cdot)$ and an antilinear automorphism $\theta$ with $\theta^2=1$ such that $(\theta a|b)$ is the invariant bilinear form \cite[Section 5]{CKLW}. The fixed points of $\theta$ form a real vertex operator algebra $V_\R$ with $\one,\omega\in V_\R$. On $V_\R$ the bilinear form is $(a|b)$, which is real and positive definite there. Complex conjugation of $x$ extends to an antiholomorphic involution of $S$ with $\omega_k\mapsto\overline{\omega_k}$. It fixes the points $\omega_k=0$. So there is an isomorphism $S\cong\PP$ under which it is complex conjugation, the points $\omega_k=0$ are finite and real, and the coordinates $\omega_k$ have real Taylor coefficients. Hence $A$ is real on $V_\R^{\otimes(h+1)}$. Choose $e$ orthonormal in this real space, with $\one$ as one element. Then $e^\vee=e$ and $F=\sum_eA(e)^2\ge A(\one)^2=1$. So this block is non-zero. By (P2) every block on $C$ is a multiple of it.
+
+For the second curve put $S=2X-1$. It becomes $S^2=1+4y^m$, a double cover of the $y$-line with $m$ branch points on a circle and none at $\infty$. A M\"obius map takes them to $m$ finite real points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{interface}]
+
+\step{The chart.} Put $q_i=n/m_i=2^{e_i}$. The root has no leaves and $k$ children $\beta_1,\dots,\beta_k$ with attaching points $p_i$ and parameters $t_i$. On the sphere of $\beta_i$ put the total charge $q_i$ at $X=-\frac12$ and $-q_i$ at $X=\frac12$. If $q_i=1$ these are leaves. If $q_i>1$ they are attaching points of children with these charges. A vertex $\gamma$ with charge $\pm2a$, $a$ a power of two, gets the charges $\pm a,\pm a$ at $X=0$ and $X=1$. These are leaves if $a=1$ and children if $a>1$. This ends after $e_i$ steps with $q_i$ leaves of each charge. In total there are $N=\sum q_i$ leaves of each charge, so this is a cyclic chart of type $(n,N)$. Different orders $m_i$ may occur together. We call the parameters $s_\gamma$ of the vertices $\gamma$ below the $\beta_i$ the splitting parameters.
+
+\step{The pieces.} Since $\beta_i$ has charge $0$, the root cover is $n$ spheres and $r_{\beta_i}=1$. The cover \eqref{piece} of $\beta_i$ is $w^n=\bigl(\frac{X+1/2}{X-1/2}\bigr)^{q_i}$. It has $q_i$ components $w=\zeta_n^ry$, $y^{m_i}=\frac{X+1/2}{X-1/2}$, each a copy of $S_{m_i}$. The point $y=\zeta_{m_i}^j$ of the component $r$ has $w=\zeta_n^{r+q_ij}$. These are the spheres and labels in the definition of $\U_{n,m_i}$. (The gluing fixes the labels up to a common shift in $\Z/n$. A shift does not change $\U_{n,m_i}$, since $y\mapsto\zeta_{m_i}y$ preserves $\xi$.) For a splitting vertex $\gamma$ of charge $\pm2a$ the cover is $w^n=(X(X-1))^{\pm a}$. Here $2a$ divides $q_i$ and hence $n$. So it has $a$ components $y^{n/a}=X(X-1)$ up to constants and $y\mapsto y^{-1}$, and $n/a$ is even. Every piece is a sphere or a curve of Lemma~\ref{positive}. So $\Lambda_V(0)$ and $\Lambda_U(0)$ are non-zero, and Theorem~\ref{charts} applies.
+
+\step{Splitting parameters to zero.} Put all splitting parameters equal to $0$. Then the edges at the splitting nodes carry only $\one$. The blocks of the splitting pieces contribute their vacuum values, and the points $X=\pm\frac12$ on the copies of $S_{m_i}$ carry the vacuum and can be removed. With vacuum correlators on the spheres, contraction with $K_X(t_i)$ on the $n$ edges at $\beta_i$ inserts $\U^X_{n,m_i}(t_i)$ at $p_i$. So
+\[
+ \Lambda_X(t,0)=\Lambda_X(0)\,\vev{\U^X_{n,m_1}(t_1;p_1)\cdots\U^X_{n,m_k}(t_k;p_k)},
+\]
+and Theorem~\ref{charts} gives \eqref{joint}.
+\end{proof}
+
+\section{Measured fields and currents}\label{sec:algebra}
+
+In the rest of the proof of Theorem~\ref{main} the geometry enters only through Theorem~\ref{interface}, for all $n$ that are powers of two, and through the convergence of sewing in Lemma~\ref{background}. If \eqref{joint} holds on $n$ sheets for all choices of $m_i$, it holds on $p$ sheets for every $p\mid n$. Indeed, for $m_i\mid p$ the left side on $n$ sheets is the $\frac np$-th power of the left side on $p$ sheets, and a power series with constant term $1$ has a unique root with constant term $1$. So under the hypothesis of Theorem~\ref{main}, all correlators of raw fields on $n$ sheets agree, for every power of two $n$.
+
+\step{Words.} Consider a family of fields of $V^{\otimes n}$ and the corresponding family for $U^{\otimes n}$, for example the raw fields. If all vacuum correlators of the fields in the family agree at distinct points, we say that the family is \emph{measured}. A \emph{word} in the family is a field built from it by linear combinations and operator product coefficients $a_{(q)}b$, $q\in\Z$, by the same expression for both theories. Words in a measured family can be added to it, because their correlators are Laurent coefficients of the given ones. If we use a polynomial in an operator or a matrix, we choose it for the union of the two finite spectra that occur for $V$ and $U$, so that the expression is the same.
+
+\step{Pair fields.} Let $E\subset V_h$ be a real subspace of quasi-primary vectors with orthonormal basis $(a)$. Write $a_i$ for the field $a$ on the sheet $i\in\Z/n$, and put
+\begin{equation}\label{pair}
+ O_E(d)=\sum_{i\in\Z/n}\sum_aa_i\,a_{i+d}\quad(d\ne0),\qquad Q_E(F)=\tfrac12\sum_{d\ne0}F(d)\,O_E(d)
+\end{equation}
+for an even function $F$ on $\Z/n$. We call $d$ the \emph{distance}. For currents we also allow a value $F(0)$, which contributes $\frac12F(0)\sum_i\sum_a{:}a_ia_i{:}$, and we allow a symmetric matrix $\beta$ on $E\subset V_1$: then $Q_{E,\beta}(F)$ has $\sum\beta(a,b)\,a_ib_{i+d}$ in place of $\sum a_ia_{i+d}$. Put $\delta_{\pm d}=1$ at $\pm d$ and $0$ elsewhere.
+
+\step{Currents.} Let $\z$ be the centre of $V_1$ and $\s=[V_1,V_1]$. For a simple ideal let $h=h^\vee/k$, where $k$ is the level, and let $\s^h\subset\s$ be the sum of the simple ideals with the value $h$. Put $\s^0=\z$. By \cite[Theorem 4]{I} there is an isomorphism $V_1\cong U_1$ of Lie algebras with invariant form, so $\s^h$ and $\z$ have the same dimensions in both theories.
+
+\begin{lemma}\label{current}
+Let $n\ge16$ be a power of two, let $h\geq0$, and let $F$ be an even function on $\Z/n$ with
+\begin{equation}\label{chi}
+ \sum_{d\in\Z/n}F(d)+h\,F(0)=0 .
+\end{equation}
+Then $Q_{\s^h}(F)$ is a word in raw fields. So is $\sum_i(\op)_i$, where $\op=\omega-\omega_A$ and $\omega_A$ is the Sugawara vector of $A=\langle V_1\rangle$.
+\end{lemma}
+
+\begin{proof}
+This is shown in the proof of \cite[Proposition 8]{I}. We recall the argument. Up to a factor, $\U^V_{n,2}$ on $n$ sheets with $m=n$ is $Y=X_s-S\,T$, where $s(d)=\sin^{-2}(\pi d/n)$, $S=\sum_ds(d)$, $T$ is the total stress tensor, and $X_F=-\sum_hQ_{\s^h}(F)$. (In \cite{I} the currents are Hermitian, which explains the sign.) For $A\star B$, half the coefficient of $z^{-2}$ in $A(z)B(0)$, the fields $X_F$ of one group form an image of the space of even functions with the product $F*G+h\,(F(0)G+G(0)F-FG)$, and \eqref{chi} defines an ideal $K_h$ in it. Different groups have product $0$. By the proof cited, $Y$ generates $\bigoplus_hK_h\oplus\R$, where the last factor is spanned by $\sum_i(\op)_i$ and $h$ runs over all values that occur in $V$ or $U$.
+\end{proof}
+
+For the centre the condition is $\sum_dF(d)=0$. If $F(0)=0$ the condition does not depend on $h$. So $O_\s(d)-O_\s(d')$ is a word for all $d,d'\neq0$.
+
+\section{The subspaces that are recovered}\label{sec:spaces}
+
+\step{New fields.} Let $R_2$ be the orthogonal complement of $\langle V_1\rangle_2$ in $V_2$, and for $j\ge3$ let $R_j$ be the orthogonal complement of $\langle V_{<j}\rangle_j$ in $V_j$, where $\langle V_{<j}\rangle$ is the vertex subalgebra generated by all vectors of weight less than $j$. So $V$ is generated by $V_1,R_2,R_3,\dots$, and $\op\in R_2$. We use that $a_{(k)}$ and its adjoint preserve a unitary subalgebra that contains $a$.
+
+\begin{lemma}\label{new}
+\textup{(a)} The vectors of $R_j$ are quasi-primary. For $j\ge3$ they are primary for the Virasoro algebra.
+\textup{(b)} Let $a\in R_j$ and $J\in V_1$. Then $J_{(k)}a=0$ for $k>0$ and $J_{(0)}a\in R_j$.
+\textup{(c)} If $a\in R_j$ and $J_{(0)}a=0$ for all $J\in V_1$, then $(\op)_{(1)}a=j\,a$.
+\end{lemma}
+
+\begin{proof}
+For $b$ of weight $j-k$ with $0<k\le j$ we have $J_{(-k)}b\in\langle V_{<j}\rangle$ if $k<j$ or $b\in\R\one$, so $(J_{(k)}a,b)=0$. The operator $J_{(0)}$ is skew and preserves $\langle V_{<j}\rangle_j$. This proves (b). The same argument with $L_{-1}$ proves (a), and with $L_{-2}$ if $j\ge3$, where $\omega\in V_2\subset\langle V_{<j}\rangle$. In (c) the Sugawara operator $(\omega_A)_{(1)}$ vanishes on $a$, by (b).
+\end{proof}
+
+\step{The free part.} Some currents may act trivially on all fields found so far. They form free fields that networks cannot see, so we treat them separately. At stage $r\geq2$ let
+\[
+ Z=Z_r=\{J\in\z:\ J_{(0)}=0\text{ on }R_j,\ 2\le j<r\},\qquad \cc=\cc_r=\z\ominus Z_r ,
+\]
+and let $W=W_r$ be the vertex subalgebra generated by the \emph{species} $\s,\cc_r,R_2,\dots,R_{r-1}$. So $Z_2=\z$ and $W_2=\langle\s\rangle$. By Lemma~\ref{new}(b) the fields of $Z$ commute with those of $W$. Let $\Hh$ be the Heisenberg algebra generated by $Z$. It is simple, so
+\begin{equation}\label{split}
+ \langle V_{<r}\rangle=\Hh\otimes W_r\quad(r\ge3),\qquad \langle V_1,\omega\rangle=\Hh\otimes\langle\s\rangle\otimes\langle\op\rangle\quad(r=2).
+\end{equation}
+For $r\ge3$ the conformal vector of $W$ is $\omega_W=\op+\omega_\s+\omega_\cc$, with the Sugawara vectors of $\s$ and $\cc$.
+
+\step{What is to be proved.} Consider the statement
+\begin{equation}\label{I}\tag{$I_r$}
+\begin{minipage}{.8\textwidth}
+for every power of two $n\ge16$ the family of all raw fields and all $O_{R_j}(d)$, $2\le j<r$, $0<d<n$, on $n$ sheets is measured, and $\dim R_j$ is the same for $V$ and $U$ for $2\le j<r$.
+\end{minipage}
+\end{equation}
+Section~\ref{sec:algebra} proves $(I_2)$. We shall prove that $(I_r)$ implies $(I_{r+1})$. The new fields appear first in $\U^V_{m,2r}$, as the pair field $Q_{R_r}(f)$ with a known function $f$ (Lemma~\ref{above}). Two other contributions have to be removed:
+\begin{itemize}
+\item the free fields of $Z$, by a projection (Lemma~\ref{projection}),
+\item the tail of $W$, which is known if we can compute it in the presence of all other fields (Propositions~\ref{networks}, \ref{align} and~\ref{closure}).
+\end{itemize}
+
+\begin{lemma}\label{free}
+Assume $(I_r)$ and let $n\ge16$ be a power of two. For every even $F$ with $\sum_dF(d)=0$ the fields $Q_Z(F)$ and $Q_\cc(F)$ are words in raw fields and the fields $O_{R_j}(d)$, $2\le j<r$. The dimensions of $Z$ and $\cc$ agree for $V$ and $U$.
+\end{lemma}
+
+\begin{proof}
+For $r=2$ this is Lemma~\ref{current}. Let $2\le j<r$ and $d\in\{1,2\}$. We take the coefficient of order $4j-2$ in the product $O_{R_j}(d)(x)\,O_{R_j}(d)(y)$. Two terms of the sums must have both sheets in common, because one common sheet gives a pole of order at most $2j<4j-2$. The orders on the two sheets are then $(2j-1,2j-1)$, $(2j,2j-2)$ or $(2j-2,2j)$. In the last two cases we get a sum over sheets of fields on one sheet, which does not depend on $d$. In the first case we get
+\[
+ \sum_i\sum_{a,b}(a_{(2j-2)}b)_i\,(a_{(2j-2)}b)_{i+d}=\sum_i\sum_{J,J'}\beta_j(J,J')\,J_iJ'_{i+d},\qquad \beta_j(J,J')=\tr_{R_j}\bigl(J_{(0)}^{\mathsf T}J'_{(0)}\bigr),
+\]
+where $J,J'$ run over an orthonormal basis of $V_1$, since $(J,a_{(2j-2)}b)=\pm(J_{(0)}a,b)$ with a sign that depends only on $j$. So $Q_{V_1,\beta_j}(\delta_{\pm1}-\delta_{\pm2})$ is a word. The matrix $\beta_j$ is invariant, so it has no entries between $\z$ and $\s$. For $\sum G=0$ take the pole of order two with $Q_\z(G)$. The currents of $\s$ drop out, and for the free currents of $\z$ we get a multiple of $Q_{\z,\beta_j}(F*G)$ with $F=\delta_{\pm1}-\delta_{\pm2}$. The Fourier transform of $F$ at the frequency $\lambda$ is $2\cos\frac{2\pi\lambda}n-2\cos\frac{4\pi\lambda}n$, which is zero only for $\lambda=0$, since $3\nmid n$. So we get $Q_{\z,\beta_j}(F)$ for all $F$ with $\sum F=0$. In the same way $Q_{\z,\beta}(F)$ and $Q_{\z,\beta'}(G)$ give $Q_{\z,(\beta\beta'+\beta'\beta)/2}(F*G)$. Let $\beta=\sum_{2\le j<r}\beta_j|_\z$. It is positive semidefinite with kernel $Z$. A polynomial without constant term that is $1$ at the positive eigenvalues of $\beta$ gives the projection onto $\cc$, hence $Q_\cc(F)$ and $Q_Z(F)=Q_\z(F)-Q_\cc(F)$. The two-point functions of these fields give the dimensions.
+\end{proof}
+
+\section{Removing the free part}\label{sec:projection}
+
+Let $f_r(j)=\sin^{-2r}(\pi j/m)$ for $0\ne j\in\Z/m$. We regard it as a function on $H_m\subset\Z/n$, where $j$ stands for $\frac nmj$, extended by $0$ to $\Z/n$.
+
+\begin{lemma}\label{above}
+Let $H$ be a unitary vertex subalgebra of $V$ with $\omega\in H$, and suppose that $H^\perp$ has no vectors of weight less than $r$. Then $\U^V_{m,s}=\U^H_{m,s}$ for $s<2r$, and
+\[
+ \U^V_{m,2r}=\U^H_{m,2r}+(2m)^{-2r}\,Q_{E}(f_r),\qquad E=(H^\perp)_r .
+\]
+\end{lemma}
+
+\begin{proof}
+Decompose each of the $n$ factors as $V=H\oplus H^\perp$. The changes of coordinates on $S_m$ act through the $L_k$, which preserve both summands. A correlator with one state in $H^\perp$ and all others in $H$ is $0$, because the product of the others lies in $H$. So a component of the tail outside $H^{\otimes n}$ has at least two states in $H^\perp$ on the same copy of $S_m$. Its weight is at least $2r$, and if it is $2r$ there are exactly two such states, both in $E$, and the other states are $\one$. The space $E$ is quasi-primary, since $L_1E\subset(H^\perp)_{r-1}=0$. By \eqref{metric} the coefficient of $a_ia_j$ is
+\[
+ (-1)^r\Bigl(\frac{y_i'y_j'}{(y_i-y_j)^2}\Bigr)^r=\Bigl(\frac1{4m^2\sin^2(\pi(i-j)/m)}\Bigr)^r,
+\]
+where $y_j(\xi)=\zeta_m^j\bigl(\frac{1+\xi/2}{1-\xi/2}\bigr)^{1/m}$, so that $y_j'(0)=\zeta_m^j/m$.
+\end{proof}
+
+\step{The projection.} The zero modes of the fields $O_Z(d)$ record how the oscillators of $Z$ are distributed over the frequencies $\lambda\in\Z/n$. In the tail of $\Hh$ all charges are zero, and by \eqref{diag} below there are no oscillators with $\lambda=0$. So if these zero modes do not depend on $d$ outside $H_m$, there are no oscillators at all or at least $\frac n{2m}$ of them, counted with weight. For large $n$ this is more than we ever use, so the following projection removes the free fields. For a power of two $n>4rm$ let $\pi_m$ be the orthogonal projection of $V^{\otimes n}$ onto the common kernel of the zero modes of the fields $O_Z(d)-O_Z(d')$ with $d,d'\in(\Z/n)\setminus H_m$. By Lemma~\ref{free} these fields are words. Their zero modes preserve the weight, commute, and are symmetric, so on each weight space $\pi_m$ is a polynomial in them. So $\pi_m\U^V_{m,s}$ is a word in raw fields and the $O_{R_j}(d)$, $j<r$.
+
+\begin{lemma}\label{projection}
+Let $n>4rm$ be a power of two. For $r\ge3$
+\[
+ \pi_m\U^V_{m,s}=\U^W_{m,s}\quad(s<2r),\qquad \pi_m\U^V_{m,2r}=\U^W_{m,2r}+(2m)^{-2r}Q_{R_r}(f_r).
+\]
+For $r=2$ put $\Omega=\sum_i(\op)_i$, $a_m=\frac1{12}(1-m^{-2})$ and $b_m=\frac1{480}(1-m^{-4})$. Then $W=\langle\s\rangle$ and
+\[
+ \pi_m\U^V_{m,4}=\U^W_{m,4}+a_m\,\Omega_{(-1)}\U^W_{m,2}+\tfrac{a_m^2}2\,\Omega_{(-1)}\Omega+\tfrac{b_m}2L_{-1}^2\Omega+(2m)^{-4}Q_{R_2}(f_2).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Eigenvalues.} Let $J^a$ be an orthonormal basis of $Z$, normalized so that $iJ^a$ has the modes $K^a_k$ with $[K^a_k,K^b_l]=k\,\delta_{ab}\delta_{k+l,0}$ and $K_k^\dagger=K_{-k}$. For $\lambda\in\Z/n$ and $k>0$ let $A_{\lambda,a,k}=n^{-1/2}\sum_je^{2\pi i\lambda j/n}K^{a,(j)}_k$ and $e_\lambda=\sum_{a,k}A_{\lambda,a,k}^\dagger A_{\lambda,a,k}$. These operators commute and have eigenvalues in $\Z_{\ge0}$. The sum $\sum_\lambda e_\lambda$ is the weight carried by the oscillators of $Z$. The zero mode of $O_Z(d)$ is
+\begin{equation}\label{eigen}
+ -\Bigl(\sum_\lambda\tilde e_\lambda\cos\frac{2\pi\lambda d}n+c(d)\Bigr),\qquad \tilde e_\lambda=e_\lambda+e_{-\lambda},\quad c(d)=\sum_{i\in\Z/n}q_i\cdot q_{i+d},
+\end{equation}
+where $q_i$ is the charge on the sheet $i$, that is, the eigenvalue of $(K^a_0)_a$.
+
+\emph{Diagonal currents.} For a current $J$ let $J^\Delta=\sum_iJ_i$. We claim
+\begin{equation}\label{diag}
+ J^\Delta_{(k)}\,\U^V_{n,m}(t)=0\qquad(k\ge0).
+\end{equation}
+Up to a sign the left side is dual to the functional that sums the residues of $\xi^{-k}J(y)\,dy$ at the $m$ points $\xi=0$ of each $S_m$. As $\xi^{-k}=x^k$ has no other poles on $S_m$, the sum is zero.
+
+\emph{The free part.} By Lemma~\ref{above} with $H$ as in \eqref{split}, $\U^V$ and $\U^H$ agree below weight $2r$, and $\U^H=\U^{\Hh}\,\U^W$ for $r\geq3$, and $\U^H=\U^{\Hh}\,\U^{W}\,\U^{\langle\op\rangle}$ for $r=2$. We show that on $\U^{\Hh}$ the projection $\pi_m$ leaves only the vacuum. All charges on $\Hh$ are $0$, and $e_0=0$ on $\U^\Hh$ by \eqref{diag}. Consider a common eigenvector of weight $s$ with $0<s\le2r$ in the kernel. Then $b(d)=\sum_\lambda\tilde e_\lambda\cos(2\pi\lambda d/n)$ is a constant $\kappa$ for $d\notin H_m$. So $b-\kappa$ is supported on $H_m$, and its Fourier transform $\tilde e_\lambda-\kappa\,\delta_{\lambda,0}$ is invariant under $\lambda\mapsto\lambda+m$. As $s>0$, some $\tilde e_\lambda\ge1$ with $\lambda\neq0$. If $m\nmid\lambda$, then $\tilde e\geq1$ at $n/m$ frequencies, and $2s=\sum\tilde e_\lambda\geq n/m$. If $m\mid\lambda$, then $\tilde e$ takes the same value at the $\frac nm-1$ non-zero multiples of $m$. One of them is $\frac n2$, where $\tilde e=2e_{n/2}$ is even, so the value is at least $2$, and $2s\ge2(\frac nm-1)\ge\frac nm$. Both contradict $n>4rm$.
+
+\emph{The new pairs.} The vectors $a_ia_j$ in $Q_E(f_r)$ are annihilated by the oscillators of $Z$, by Lemma~\ref{new}(b). After diagonalizing the charges, the term with $i-j\in H_m$ has opposite charges on the sheets $i$ and $j$ and charge $0$ elsewhere. So $c(d)=0$ for $d\notin H_m$, and $\pi_m$ acts as the identity. For $r\ge3$ we have $E=R_r$, and the claim follows.
+
+\emph{The case $r=2$.} Here $E=R_2\ominus\R\op$. It remains to compute the tail of $\langle\op\rangle$ up to weight $4$. By the M\"obius invariance of the sphere, the coordinate at one point of $S_m$ may be replaced by $2m\tanh(\frac1m\operatorname{artanh}\frac\xi2)=\xi+a_m\xi^3+(b_m+\frac32a_m^2)\xi^5+\cdots$. This is the time-one flow of $(a_m\xi^3+b_m\xi^5+\cdots)\pd_\xi$, so the terms on one sheet are those of $\exp(a_mL_{-2}+b_mL_{-4})\one$ for the Virasoro algebra of $\op$. Two different sheets contribute products of these and the connected two-point function of $\op$, which gives $(2m)^{-4}Q_{\R\op}(f_2)$ as in Lemma~\ref{above}. Finally $L_{-4}\one=\frac12L_{-1}^2L_{-2}\one$, and mixed terms with $\U^W$ are products of the two tails. Since $\U^W_{m,1}=0$, only the terms displayed occur.
+\end{proof}
+
+For $r=2$ the fields $\Omega$ and $\U^W_{m,2}$ are words in raw fields. For $\Omega$ this is Lemma~\ref{current}. Lemma~\ref{above} with $r=1$, applied to $\langle\s\rangle$ and the subalgebra generated by its conformal vector, gives $\U^W_{m,2}=a_m\sum_i(\omega_\s)_i+(2m)^{-2}Q_\s(f_1)$. With $\omega_\s=-\sum_{h>0}\frac1{2(1+h)}\sum_{a\in\s^h}{:}aa{:}$ this is $\sum_{h>0}Q_{\s^h}(F_h)$, where $F_h=(2m)^{-2}f_1$ away from $0$ and $F_h(0)=-\frac{a_m}{1+h}$. Condition \eqref{chi} holds, since $\sum_jf_1(j)=\frac{m^2-1}3=4m^2a_m$.
+
+So the new pairs are known as soon as we know $\U^W_{m,2r}$, together with all other fields. This is the hard part.
+
+\section{Networks of batches}\label{sec:networks}
+
+Assume $(I_r)$ in this section and the next. We fix a power of two $n\ge16$, distinct real points $p_1,\dots,p_k$, divisors $m_l\ge2$ of $n$, and a compact interval $I\subset\R$ that does not contain any $p_l$. For fields $\varphi_i$ of $V^{\otimes n}$ at distinct points $x_i\in I$ let
+\[
+ \E_t[\varphi_1(x_1)\varphi_2(x_2)\cdots]=\frac{\vev{\prod_l\U^V_{n,m_l}(t_l;p_l)\,\prod_i\varphi_i(x_i)}}{\vev{\prod_l\U^V_{n,m_l}(t_l;p_l)}} .
+\]
+The product of tails is called the \emph{background}. We write $\sigma$ for the cyclic shift of the sheets, $\sigma a_i=a_{i+1}$.
+
+\begin{lemma}\label{background}
+\textup{(a)} There is a number $\varrho>0$, independent of the fields $\varphi_i$ and their number, such that the numerator and the denominator converge for $|t_l|<\varrho$ to functions that are holomorphic in $t$ and continuous in the points $x_i$, and the denominator has no zero there.
+\textup{(b)} If all $t_l$ are purely imaginary and the $\varphi_i$ are real, $\E_t$ is real.
+\textup{(c)} $\E_t$ is invariant under $\sigma$, and $\E_t[J_i(x)]=0$ for every current $J$ and every sheet $i$.
+\end{lemma}
+
+\begin{proof}
+(a) On $S_m$ the discs $|\xi|<2$ around the $m$ points $\xi=0$ are disjoint. If the closed discs of radius $\varrho_l$ around the $p_l$ are disjoint from each other and from $I$, (P1) in Section~\ref{sec:gluing} gives convergence for $|t_l|<2\varrho_l$. This includes complex $x_i$ outside the discs, locally uniformly in $(t,x)$ as long as the $x_i$ are distinct. For homogeneous $\varphi_i$, after multiplication by $\prod_{i<j}(x_i-x_j)^{\wt\varphi_i+\wt\varphi_j}$ the coefficients of the series in $t$ have no poles at $x_i=x_j$. So by the maximum principle the series converges locally uniformly there too. Hence poles, operator products and rescaled limits at colliding points can be computed term by term in $t$, uniformly on $I$. The denominator is $1$ at $t=0$. (b) Complex conjugation of $y$ on $S_m$ fixes the coordinate $\xi$ and reverses the order of the $m$ points. The map $y\mapsto1/y$ reverses the order too, and it takes $\xi$ to $-\xi$. So $\overline{\U_{m,s}}=(-1)^s\,\U_{m,s}$, and also
+\begin{equation}\label{reverse}
+ \text{reversing the order of the sheets takes }\U_{n,m}(t)\text{ to }\U_{n,m}(-t).
+\end{equation}
+(c) The rotation $y\mapsto\zeta_my$ and the exchange of copies of $S_m$ fix the tails. By \eqref{diag} the function $\E_t[J^\Delta(x)]$ has no poles, and it decays like $x^{-2}$ at infinity. So it is zero, and by $\sigma$-invariance each sheet contributes the same.
+\end{proof}
+
+\step{Correlators in the background.} Let $E$ be a species, that is, one of $\s,\cc_r,R_2,\dots,R_{r-1}$, and $S_E=E\otimes\R^n$, where $a_i$ stands for $a$ on the sheet $i$. Let
+\[
+ C_k^t(v_1@x_1,\dots,v_k@x_k),\qquad v_l\in S_{E_l},\ x_l\in I\text{ distinct},
+\]
+be the connected correlators (cumulants) of the fields $v_l(x_l)$ in $\E_t$, and $C_k^0$ those in the vacuum. A \emph{network} is a finite graph $G$ without loops whose vertices have arbitrary valence at least one, where each edge $e$ carries a species $E_e$, a point $x_e\in I$, an orientation and a number $h_e\in\Z/n$, and the points at each vertex are distinct. Let $w_G(h)$ be its contraction: put $C_k^t$ at each vertex of valence $k$, and for each edge sum over $a\in E_e$ and $i\in\Z/n$ the product of $a_i$ at the tail and $a_{i+h_e}$ at the head. We call $G$ \emph{rigid} if it has at least four vertices and is $3$-connected after parallel edges are merged.
+
+\begin{proposition}\label{networks}
+For rigid $G$ and $|t_l|<\varrho$ the numbers $w_G(h)+w_G(-h)$ agree for $V$ and $U$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a power of two and take $nM$ sheets, with the background of the fields $\U^V_{nM,m_l}(t_l;p_l)$. The sheets with the same residue modulo $M$ form a \emph{batch} of $n$ sheets. Since $m_l\mid n$, the background is a product over the $M$ batches, and different batches are independent. Consider the normalized correlators of $\prod_eO_{E_e}(d_e+Mh_e)(x_e)$ with $d_e\ne0$ and $M>\sum_e|d_e|$. We expand in connected correlators. A term is a partition of the set of half-edges, that is, a graph $G$ with labelled oriented edges. All half-edges at a vertex $v$ must lie in the same batch $\bar a_v\in\Z/M$. For an edge from $v$ to $w$ we need $\bar a_w=\bar a_v+d_e$ modulo $M$. The signed sum of the $d_e$ along a cycle is less than $M$ in absolute value. So there is a solution if and only if $d$ lies in the space $D_G\subset\Q^{\text{edges}}$ of differences of vertex labels, and then there are $M^{b_0(G)}$ solutions, where $b_0$ is the number of components. Choose integers $\tilde a_v$ with $\tilde a_w=\tilde a_v+d_e$ and $\tilde a_v\equiv\bar a_v$. The sheets of the batch at $v$ are $\tilde a_v+Mi$ with $i\in\Z/n$. In these labels the edge joins $i$ to $i+h_e$. Another choice of $\tilde a_v$ shifts $i$, and the correlators of a batch are invariant under this shift. So
+\begin{equation}\label{expansion}
+ \frac{\bigl\langle\prod_l\U^V_{nM,m_l}(t_l;p_l)\prod_eO_{E_e}(d_e+Mh_e)(x_e)\bigr\rangle}{\bigl\langle\prod_l\U^V_{nM,m_l}(t_l;p_l)\bigr\rangle}=\sum_GM^{b_0(G)}\,[d\in D_G]\,w_G(h).
+\end{equation}
+This is an identity of power series in $t$.
+
+By $(I_r)$, Lemma~\ref{current} and Lemma~\ref{free}, the fields $O_{E}(d_e+Mh_e)-O_{E}(d_e'+Mh_e)$ on $nM$ sheets are measured together with the raw fields. So we know the alternating sums of \eqref{expansion} over replacements of some $d_e$ by $d_e'$. If $G$ has a bridge $e$, the condition $[d\in D_G]$ does not involve $d_e$, and $G$ cancels. Choose positive $d'_1,d_2',\dots$ such that each is larger than the sum of all $|d_e|$ and of the earlier ones, and $M$ larger than twice the sum of all $d'_e$. If $G$ has no bridge and some $d_e$ are replaced, the replaced edge with the largest $d'_e$ lies on a cycle, and the condition fails. So $\sum_{G\text{ bridgeless}}M^{b_0(G)}[d\in D_G]w_G(h)$ is known. For each of the finitely many spaces $D=D_G$ choose an integral $d\in D$ with non-zero entries that lies only in those $D_G$ that contain $D$. Going down from the largest spaces, we get the sum over all bridgeless $G$ with $D_G=D$ for each $D$.
+
+Let $D=D_{G_0}$ with $G_0$ rigid. By a theorem of Whitney \cite{Wh}, \cite[(2.2)]{Wa} a graph without isolated vertices that has the same cycles as $G_0$ is $G_0$, with the same edge labels. So $G$ is $G_0$ with some edges reversed. The signed relations along each cycle are the same for both, so on each cycle all edges or none are reversed. As any two edges of $G_0$ lie on a common cycle, $G$ is $G_0$ or its complete reversal, whose contraction is $w_{G_0}(-h)$. This proves the claim as an identity of power series in $t$. Both sides are holomorphic for $|t_l|<\varrho$ by Lemma~\ref{background}, and $M$ does not occur in $w_G$. So they agree as functions. By continuity we may let edges without a common vertex carry the same point.
+\end{proof}
+
+The reversal in this proposition cannot be avoided. Suppose that a theory is a product of two commuting factors, and reverse the order of the sheets in one of them only. This changes no correlator of the pair fields \eqref{pair}, but it changes the sign of products of odd fields from both factors. We take care of this in two steps. First we work with $w_G(h)+w_G(-h)$ as the contraction of a doubled system. Then we use that coefficients of odd weight are known from Lemma~\ref{projection}.
+
+\step{The doubled system.} Take two independent copies of $\E_t$ on $V^{\otimes n}\otimes V^{\otimes n}$, let $\hat S_E=S_E\oplus S_E$, and let $\rho=\sigma\oplus\sigma^{-1}$ act on it. The connected correlators of the fields in $\hat S_E$ are $\hat C^t_k=C_k^t\oplus C_k^t$, and they are invariant under $\rho$. For connected $G$ the contraction of $\hat C^t$ along $G$ with $\rho^{h_e}$ on the edges is $w_G(h)+w_G(-h)$.
+
+\begin{proposition}\label{align}
+Let $t$ be purely imaginary with $|t_l|<\varrho$. There are isometries $g_E:\hat S_E\to\hat S'_E$ for the species $E$ such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $g_E\,\rho=\rho'\,g_E$, and the $g_E$ take $\hat C_k^t$ to $\hat C'^t_k$ and $\hat C_k^0$ to $\hat C'^0_k$ for all $k\ge1$ and all points of $I$,
+\item they extend to an isomorphism $\alpha:W^{\otimes n}\otimes W^{\otimes n}\to W'^{\otimes n}\otimes W'^{\otimes n}$ of unitary vertex operator algebras with $\alpha\rho=\rho'\alpha$ that takes the functional $\E_t\otimes\E_t$ to $\E'_t\otimes\E'_t$ for fields at points of $I$.
+\end{enumerate}
+Here primes denote the objects for $U$, and for $r=2$ the conformal vector of $W=\langle\s\rangle$ is $\omega_\s$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: isometries that may depend on the point.} The tensor lemma \cite[Lemma 10]{I} says: if two finite families of real tensors, each with at least three slots and with slots of different colours, have the same contractions along all rigid graphs, then there are isometries of the colour spaces that take one family to the other. We take the pairs $(E,x)$ as colours and the tensors $\hat C_k^t(\rho^{h_1}\cdot@x_1,\dots,\rho^{h_k}\cdot@x_k)$ with $k\ge3$. They are real by Lemma~\ref{background}(b). By Proposition~\ref{networks} and compactness of the orthogonal groups we get isometries $g_{E,x}:\hat S_E\to\hat S_E'$ for $x$ in a countable dense set $I_0\subset I$ that match all these tensors at points of $I_0$. We write $g_x$ for all $g_{E,x}$.
+
+\emph{Step 2: three-point functions detect every vector.} We claim that no non-zero $v\in\hat S_E$ has $\hat C^0_3(v,\cdot,\cdot)=0$ for all species in the other two slots. The three fields must be on the same sheet of the same copy, so it is enough to consider one sheet. For $E=\s$ use the bracket. For $J\in\cc$ use $(J_{(0)}a,b)$ with $a,b\in R_j$, $j<r$, and the definition of $Z$. For $E=R_j$ the vectors orthogonal to all $J_{(0)}a$ with $J\in\s\oplus\cc$ are those annihilated by $\s\oplus\cc$, hence by all currents. We call them \emph{singlets}. If $a$ is a singlet, $(\op)_{(1)}a=ja$ by Lemma~\ref{new}(c), and $\op\in R_2$.
+
+If $x_1,x_2,x_3\to x$ with fixed ratios of the distances, $\hat C^t_3$, multiplied by the scale to the sum of the weights, tends to $\hat C_3^0$ at the rescaled points, because in each coefficient of the series in $t$ only the component $\one$ of the product of the three fields survives (see the proof of Lemma~\ref{background}(a)). The same holds for $\hat C_k^t$ and $k$ colliding points. So for each $x\in I$ there are nearby points $y,z\in I_0$ at which $\hat C_3^t(v@x,\cdot@y,\cdot@z)$ detects every $v$, for both theories, and the same $y,z$ work for all points near $x$. By Step~1 for the rotated tensors, $g_x\rho v-\rho'g_xv$ is not detected for $x\in I_0$, so $g_x\rho=\rho'g_x$. Moreover $g_x$ is determined by $g_y$ and $g_z$ at two such points $y,z$, through a linear system whose coefficients are continuous in $x$. So $g_x$ extends continuously to $x\in I$, and Step~1 holds for all points of $I$. Letting all points tend to $x$ as above, we see that $g_x$ takes $\hat C^0_k$ to $\hat C'^0_k$ for all $k\ge3$. In particular $g_x$ is compatible with the brackets of $\s$, the maps $J_{(0)}a$, the maps $a_{(2j-2)}b\in\s\oplus\cc$ for $a,b\in R_j$, and it takes singlets to singlets.
+
+\emph{Step 3: the vector $\hat\Omega$.} Let $r\ge3$ and let $\hat\Omega\in\hat S_{R_2}$ be the sum of $\op$ over all $2n$ sheets. We show $g_x\hat\Omega=\hat\Omega'$. Let $\mu(a,b,c)$ be the coefficient of the three-point function on $\hat S_{R_2}$. It is symmetric, because its position factor $(x-y)^{-2}(y-z)^{-2}(z-x)^{-2}$ is. For singlets $b,c$ we have $\mu(\hat\Omega,b,c)=2(b,c)$. So $u=g_x\hat\Omega$ is a singlet with $\mu'(u,b',c')=2(b',c')$ for all singlets $b',c'$. Hence $2(\hat\Omega',c')=\mu'(u,\hat\Omega',c')=\mu'(\hat\Omega',u,c')=2(u,c')$, so $u=\hat\Omega'$.
+
+\emph{Step 4: two-point functions.} We show that every species is spanned by the highest remaining poles of products of two known fields. When two points in a connected correlator of at least three fields come together, its poles are the connected correlators with the two fields replaced by $a_{(q)}b$, and multiples of $\one$ drop out. We apply this to $\hat C_3^t(a@x',b@x,c@z)$ for $x'\to x$ and use the following poles:
+\begin{itemize}
+\item $a,b$ currents of $\s$: the simple pole $[a,b]$. These span $\s$.
+\item $a,b\in R_j$: the pole $a_{(2j-2)}b$ of order $2j-1$. For all $j<r$ together these span $\cc$ modulo $\s$.
+\item $a$ a current, $b\in R_j$: the simple pole $a_{(0)}b$. With the singlets these span $R_j$.
+\item $a=\hat\Omega$ and $b\in\hat S_{R_j}$ a singlet: the double pole $jb$. (Here $L_1b=0$.)
+\end{itemize}
+Each time this is the pole of highest order that remains. So it is matched by $g_x$, by the continuity of $g$ and Step~2, and in the last case by Step~3. We conclude
+\[
+ \hat C_2^t(a@x,b@z)=\hat C_2'^t(g_xa@x,g_zb@z)\qquad\text{for all species and }x\ne z.
+\]
+
+\emph{Step 5: $g_x$ is constant.} Let $a,b\in\hat S_E$ have weight $h$. By \eqref{metric}
+\[
+ (x-z)^{2h}\hat C_2^t(a@x,b@z)=(-1)^h(a,b)+(x-z)\,\E_t[(a_{(2h-2)}b)(z)]+O((x-z)^2),
+\]
+with obvious notation on the doubled system. The middle term is the one-point function of a current. It is zero by Lemma~\ref{background}(c). So $(g_xa,g_zb)=(a,b)+O((x-z)^2)$, uniformly on $I$, that is, $\|g_x-g_z\|=O(|x-z|^2)$. Hence $g_x=g$ is constant.
+
+\emph{Step 6: conclusion.} Now all poles in Step 4 can be used, also for two-point functions. The one-point functions of $\s$ and $\cc$ are zero. Those of $J_{(0)}b$, and of singlets $b$ through $\hat\Omega_{(1)}b=jb$, are poles of two-point functions, so they are matched. In the vacuum, two-point functions are matched by \eqref{metric} and one-point functions are zero. This proves (a). So all correlators of the generating fields agree in the vacuum and in the background. Identify a product of modes of generating fields on the vacuum with the corresponding product for $U$. The generating fields are real and quasi-primary, so the inner products of such vectors are coefficients of vacuum correlators. They agree, and we get an isometry $\alpha$ that intertwines the generating fields, hence all fields. It commutes with $\rho$. It preserves the conformal vector, which is $\hat\Omega$ plus the Sugawara vectors of the sums over sheets of $\s$ and $\cc$ (without $\hat\Omega$ and $\cc$ for $r=2$). General fields at points of $I$ are operator product coefficients of generating fields at nearby points, so $\alpha$ matches $\E_t\otimes\E_t$.
+\end{proof}
+
+\section{The known part of the tail}\label{sec:closure}
+
+We still assume $(I_r)$. An isomorphism of tensor powers need not be a product of isomorphisms of the factors. It can mix sheets. Nevertheless it preserves tails.
+
+\begin{lemma}\label{tail}
+Let $\alpha$ be as in Proposition~\ref{align} and let $m\ge2$ divide $n$. Then $\alpha$ takes $\U^W_{n,m}(q)\otimes\U^W_{n,m}(-q)$ to $\U^{W'}_{n,m}(q)\otimes\U^{W'}_{n,m}(-q)$, where $q$ is a formal variable.
+\end{lemma}
+
+\begin{proof}
+Let $\tau=\rho^{n/m}$. All its cycles on the $2n$ sheets have length $m$. By \eqref{reverse} the vector in the lemma is the product of the tails over all cycles of $\tau$, where the point $y=\zeta_m^j$ of the sphere of a cycle belongs to the sheet $\tau^j(i)$. First use the coordinate $\eta$ at this point, with $y=\zeta_m^j(1+\eta)$. Let $\Phi$ be the functional that the correlators on these spheres define, in the coordinates $\eta$. For $v_l\in\hat S_{E_l}$ of weight $h_l$ the connected part of $\Phi$ on the fields $v_l(\eta_l)$ is
+\[
+ \sum_{j_2,\dots,j_k\in\Z/m}\ \prod_{l=2}^k\zeta_m^{j_lh_l}\ \hat C_k^0\bigl(v_1@1+\eta_1,\ \tau^{-j_2}v_2@\zeta_m^{j_2}(1+\eta_2),\ \dots,\ \tau^{-j_k}v_k@\zeta_m^{j_k}(1+\eta_k)\bigr).
+\]
+Indeed, let $v_l=a_l$ on the sheet $\tau^{i_l}(i)$ of one cycle. By rotating the sphere we may take $i_1=0$, and then only $j_l=i_l$ contributes. If the sheets are in different cycles, both sides are zero. The map $\alpha$ preserves weights and $\hat C_k^0$, whose values at all distinct complex points are determined by those on $I$, and it takes $\tau$ to $\tau'$. So it takes $\Phi$ to $\Phi'$. The change from $\eta$ to $\xi$ is the same on all sheets. So it acts through the total Virasoro operators $L_k$, $k\ge0$, which commute with $\alpha$. As $\alpha$ is an isometry, it takes the vector dual to $\Phi$ to the vector dual to $\Phi'$.
+\end{proof}
+
+\begin{proposition}\label{closure}
+Assume $(I_r)$. Let $B\ge2$ and let $n>4rB$ be a power of two, $n\ge16$. Then the family of all raw fields, all $O_{R_j}(d)$ with $2\le j<r$, and all $\U^W_{m,2r}$ with $m\mid n$, $2\le m\le B$, on $n$ sheets is measured.
+\end{proposition}
+
+\begin{proof}
+Let $(A_k)$ be the statement that the correlators with at most $k$ fields $\U^W_{m,2r}$ and any number of the other fields agree. The orders $m$ may differ from field to field. $(A_0)$ is $(I_r)$. Let $k\ge1$ and assume $(A_{k-1})$. Then correlators with at most $k-1$ fields $\U^W_{m,2r}$ and any number of words in the other fields agree as well. By Lemma~\ref{projection} the lower coefficients $\U^W_{m,s}$, $0<s<2r$, are such words, also for odd $s$. For $r=2$ we have $\U^W_{m,1}=0$, $\U^W_{m,2}$ is a word, and $\U^W_{m,3}$ is not needed.
+
+Fix a background as in Section~\ref{sec:networks} with $t$ imaginary, and let $T_m$ be the coefficient of $q^{2r}$ in $\U^W_{n,m}(q)\otimes\U^W_{n,m}(-q)$, that is,
+\[
+ T_m=\U^W_{m,2r}\otimes1+1\otimes\U^W_{m,2r}+\sum_{0<s<2r}(-1)^s\,\U^W_{m,2r-s}\otimes\U^W_{m,s} .
+\]
+By Lemma~\ref{tail}, $\alpha$ takes $T_m$ to $T'_m$. It also takes $O_{R_j}(d)\otimes1+1\otimes O_{R_j}(d)=\sum_v v\,\rho^d(v)$, with the sum over an orthonormal basis of $\hat S_{R_j}$, to the corresponding field for $U$. By Proposition~\ref{align} the numbers
+\begin{equation}\label{doubled}
+ (\E_t\otimes\E_t)\Bigl[\prod_{i=1}^kT_{m_i}\ \prod_{l=1}^L\bigl(O_l\otimes1+1\otimes O_l\bigr)\Bigr],
+\end{equation}
+where each $O_l$ is one of the $O_{R_j}(d)$, at distinct points of $I$, agree for $V$ and $U$. We show by induction on $L$ that the numbers $\E_t[\prod_{i\le k}\U^W_{m_i,2r}\prod_{l\le L}O_l]$ agree. Expand \eqref{doubled}.
+\begin{itemize}
+\item If all insertions are in the first copy, or all in the second, we get the wanted number. The two terms are equal.
+\item If a term $\U^W_{m,2r-s}\otimes\U^W_{m,s}$ with $0<s<2r$ is used at least once, both copies contain at most $k-1$ fields $\U^W_{m,2r}$. The other fields are words. Both factors agree by $(A_{k-1})$, summed over the powers of $t$.
+\item In all other terms both copies are used. Then each copy has fewer than $k$ fields $\U^W_{m,2r}$, or it has $k$ of them and fewer than $L$ fields $O_l$. Both factors agree by $(A_{k-1})$ or by induction on $L$.
+\end{itemize}
+So twice the wanted number agrees for all small imaginary $t$. The correlators are holomorphic in $t$, and their Taylor coefficients are rational functions of all positions. So all coefficients agree at all distinct points. These are the correlators with raw fields, and $(A_k)$ follows.
+\end{proof}
+
+\section{The induction}\label{sec:induction}
+
+\begin{proposition}\label{step}
+$(I_r)$ implies $(I_{r+1})$.
+\end{proposition}
+
+\begin{proof}
+\emph{The new pairs on many sheets.} Let $B$ be a power of two and $n>4rB$. By Proposition~\ref{closure}, Lemma~\ref{projection} and the remarks after it, the fields $Q_{R_r}(f_r)$ on $H_m$, for all $m\mid n$ with $2\le m\le B$, are words in a measured family that contains the raw fields and the $O_{R_j}(d)$, $j<r$. So they can be added to $(I_r)$, on $n$ sheets.
+
+\emph{Fewer sheets.} Let $p\ge16$ be any power of two. Take $B=p$ and $n=pL$ with a power of two $L$ so large that $n>4rp$. The $n$ sheets form $L$ batches of $p$ sheets, given by the residues modulo $L$. For $m\mid p$ the tail $\U_{n,m}(t)$ is the product of the tails on the batches, and the fields $Q_{R_r}(f_r)$ on $H_m$ and $O_{R_j}(Ld)$ are sums over the batches of the corresponding fields on $p$ sheets. For a finite list of such sums $\sum_\beta X_i^{(\beta)}$ let $\eps_i$ be variables with $\eps_i^2=0$. Then $\prod_i(1+\eps_i\sum_\beta X_i^{(\beta)})$, at distinct points, has the same expectation values as $\prod_\beta\prod_i(1+\eps_iX_i^{(\beta)})$, because the products of terms $X_i^{(\beta)}X_i^{(\beta')}$ come with $\eps_i^2=0$. So the generating function on $n$ sheets is the $L$-th power of the one on $p$ sheets. Its constant term is $1$, so the root is unique, and the correlators on $p$ sheets agree.
+
+\emph{Separating the distances.} On $p$ sheets we now have $Q_{R_r}(f_r)$ on $H_m$ for all $m\mid p$, $m\ge2$. If $F$ and $G$ are even functions on $\Z/p$ with disjoint supports that do not contain $0$, two terms of $Q_{R_r}(F)$ and $Q_{R_r}(G)$ have at most one sheet in common. So the coefficient of the pole of order $2r$ in their product is $2(-1)^rQ_{R_r}(F*G)$ by \eqref{metric}. We show by induction on $m$ that $Q_{R_r}(F)$ is a word for every even $F$ supported on $H_m\setminus\{0\}$. For $m=2$ this is clear. Let $m\ge4$. By induction we may subtract from $f_r$ its part on $H_{m/2}$, and are left with the part $f^{\mathrm{odd}}$ supported on $H_m\setminus H_{m/2}$. By induction and convolution we get all $Q_{R_r}(f^{\mathrm{odd}}*G)$ with $G$ even and supported on $H_{m/2}$. (For $G=\delta_0$ this is $f^{\mathrm{odd}}$ itself.) With $\hat f(k)=\sum_jf_r(j)e^{2\pi ijk/m}$ the Fourier transform of $f^{\mathrm{odd}}$ is $\frac12(\hat f(k)-\hat f(k+\frac m2))$. We claim that $\hat f(k)$ is strictly decreasing for $0\le k\le\frac m2$. As $\hat f(k+\frac m2)=\hat f(\frac m2-k)$, the transform of $f^{\mathrm{odd}}$ is then zero only at $k=\pm\frac m4$. The transform of every even $F$ supported on $H_m\setminus H_{m/2}$ is zero there as well, since $i^j+i^{-j}=0$ for odd $j$. So the quotient, set to $0$ at $\pm\frac m4$, is even and invariant under $k\mapsto k+\frac m2$. It is the transform of an even $G$ supported on $H_{m/2}$, and $F=f^{\mathrm{odd}}*G$.
+
+To prove the claim, write $\hat f_r$ for $\hat f$, and let $f_0=1-\delta_0$. Since $2\cos(2\pi j/m)-2=-4\sin^2(\pi j/m)$, we have $\hat f_r(k+1)+\hat f_r(k-1)-2\hat f_r(k)=-4\hat f_{r-1}(k)$, and by symmetry
+\[
+ \hat f_r(k+1)-\hat f_r(k)=-2\sum_{|j|\le k}\hat f_{r-1}(j)\qquad(0\le k<\tfrac m2).
+\]
+For $r=1$ the sum is $m-1-2k>0$. For $r\ge2$ the sum of all $m$ values of $\hat f_{r-1}$ is $mf_{r-1}(0)=0$, and the sum above contains the $2k+1<m$ largest of them, by induction on $r$. So it is positive.
+
+\emph{Dimensions.} The two-point function of $O_{R_r}(1)$ is a non-zero multiple of $p\,\dim R_r$. So $\dim R_r$ is the same for $V$ and $U$, and $(I_{r+1})$ holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Theorem~\ref{interface} and Section~\ref{sec:algebra}, $(I_2)$ holds. So $(I_r)$ holds for all $r$. The theories are strongly rational, hence finitely generated \cite{DZ}. Choose $r\geq3$ such that $V=\langle V_{<r}\rangle$ and $U=\langle U_{<r}\rangle$. Apply Propositions~\ref{networks} and~\ref{align} with $n=1$ and $M\ge16$ sheets, no background and no doubling. The proofs are the same and simpler: the batches are single sheets, all correlators are vacuum correlators, and $w_G(h)+w_G(-h)=2w_G$. This gives an isomorphism $W_r\cong W'_r$ of unitary vertex operator algebras. By Lemma~\ref{free}, $\dim Z_r=\dim Z_r'$, and so the Heisenberg algebras are isomorphic. By \eqref{split}, $V=\Hh\otimes W_r\cong\Hh'\otimes W_r'=U$.
+\end{proof}
+
+\section{Sections over the moduli space of curves}\label{sec:sections}
+
+For $g\ge2$ let $\lambda$ be the Hodge line bundle on the moduli stack $\M_g$. Carpi and Codogni identify the line bundle of covacua of $X$, the dual of $\Bl_X$, with $\lambda^{c/2}$ \cite[Section 6.3, Definition 7.1]{CC}. Let $Z_X$ be the image of the vacuum section, and let $u_X$ be the isomorphism.
+
+\begin{proposition}\label{flat}
+Let $g\ge3$, and let $\Phi\colon\Bl_U\to\Bl_V$ be an isomorphism of holomorphic line bundles over $\M_g$, that is, an isomorphism for every family of curves of genus $g$, compatible with pullback. Then $\Phi$ is flat for $\nabla^{\Li}$.
+\end{proposition}
+
+\begin{proof}
+Let $\T_g$ be Teichm\"uller space with its universal curve. The vacuum values of $V$ and $U$ do not vanish identically on $\T_g$: sew $g$ handles to a sphere, then the vacuum value tends to $1$ as the parameters tend to $0$. So Lemma~\ref{connection}(d) applies, and $\nabla^{\Li}$ is a flat connection on $\Li$ over $\T_g$ that is invariant under $\Mod_g$. Since $\T_g$ is simply connected, there is a flat nowhere zero section $\sigma$, unique up to a constant. So $\gamma^*\sigma=\chi(\gamma)\sigma$ for $\gamma\in\Mod_g$ with a character $\chi\colon\Mod_g\to\C^*$. It is trivial, since $\Mod_g$ is perfect. View $\Phi$ as a section of $\Li$ over $\T_g$. Then $\Phi=f\sigma$, where $f$ is holomorphic and $\Mod_g$-invariant. So $f$ is a holomorphic function on $M_g=\T_g/\Mod_g$, hence constant by (P4).
+\end{proof}
+
+\begin{proposition}\label{sections}
+Let $g=(n-1)(N-1)\ge3$. If $Z_V=\kappa Z_U$ on all curves \eqref{curve} of type $(n,N)$, with a constant $\kappa$, then $V$ and $U$ have the same replica function of type $(n,N)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{flat} the isomorphism $\Phi(\nu)=\nu\circ u_U^{-1}\circ u_V$ is flat. Take the short-interval chart at fixed distinct centres, with the sewn blocks $\mu_X$. Let $\mathbf e$ be a local frame of the dual of $\lambda^{c/2}$ and write $\mu_X=g_X\cdot(\mathbf e\circ u_X)$. Since $\Phi(\mathbf e\circ u_U)=\mathbf e\circ u_V$, the quotient $g_V/g_U$ is the ratio of the sections $\mu_V\otimes\mu_U^{-1}$ and $\Phi$ of $\Li$. The first is flat for small $t$ with all $t_i\ne0$ by Lemma~\ref{sewn}. The second is flat by Proposition~\ref{flat} and Lemma~\ref{connection}(d), which applies because the vacuum values tend to $1$ as $t\to0$. So $g_V/g_U$ is a constant $K$. Now $R_X=\mu_X(\one)=g_X\,\mathbf e(Z_X)$, so $R_V=K\kappa\,R_U$. At $t=0$ both are $1$, so $R_V=R_U$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+If $Z_{V,g}=Z_{U,g}$ for all $g$, the central charges agree \cite[Theorem 12.19]{CC}. By \cite[Theorem 7.3]{CC} the series $Z_{X,g}$, multiplied by a function that depends only on $c$, is the section $Z_X$ in Schottky coordinates. So the sections are equal for every $g$, and the first claim follows from the second. For the second, let $n$ be one of the given powers of two. For large $N$ Proposition~\ref{sections} gives $R_V=R_U$ at type $(n,N)$. Setting some of the lengths $t_i$ equal to zero gives the same for all smaller $N$. Apply Theorem~\ref{main}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Our argument rests on three things. The gluing theorem (Theorem~\ref{charts}) lets us use intervals with different monodromy orders. The tensor lemma of \cite{I} turns networks into correlators. The projection in Lemma~\ref{projection} supplies the coefficients of odd weight, which networks alone do not see. The step with the most conditions to keep track of is Proposition~\ref{align}, where the isometries for different points are shown to be one isomorphism.
+
+\step{Which conditions are used where.} Unitarity enters through the positive form on the real vectors, which makes the groups of symmetries compact, and through Lemma~\ref{positive}. Holomorphicity enters only through the gluing theorem, where the spaces of blocks have dimension one. The rest of the proof uses neither the modules nor modular invariance, only $C_2$-cofiniteness for the convergence in Lemma~\ref{background} and finite generation at the end.
+
+\step{Two intervals and one order.} The theorem uses arbitrarily many intervals and infinitely many orders. For every genus $g\geq3$ the replica curves have dimension at most $2g-1<3g-3$, so they never fill the moduli space, and the number of sheets has to grow in our proof even if one asks only for a single correlator. For finitely many theories, on the other hand, a single type $(n,N)$ is enough.
+
+\begin{corollary}\label{finite}
+Let $F$ be a finite set of at least two holomorphic theories with the same central charge, no two of them isomorphic. For every sufficiently large power of two $n$ there is an $N_0$ such that for all $N\ge N_0$ the replica functions of type $(n,N)$ of the members of $F$ are pairwise different.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{main}, for each pair in $F$ there are only finitely many powers of two $n$ at which the replica functions agree for every $N$. Let $n$ be larger than all of these, for all pairs. Then each pair differs at some $N$. It also differs at every larger $N$, because setting some of the lengths $t_i$ equal to zero in the power series gives the replica functions for fewer intervals. Let $N_0$ be the largest $N$ needed for the finitely many pairs.
+\end{proof}
+
+There are only finitely many even unimodular lattices of a given rank, up to isometry, and lattices that are not isometric have theories that are not isomorphic. So for each rank one pair $(n,N)$ distinguishes all of these lattice theories. In the same way one pair determines the theory among all holomorphic theories of central charge $c$ whenever there are only finitely many of them. For $c=8$ and $c=16$ there are one and two \cite[Theorems 1 and 2]{DM}. For general $c$ this is conditional on a recent preprint of Shen, which announces that the number of strongly rational holomorphic vertex operator algebras of each central charge is finite \cite[Theorem 1.4]{Sh}. The argument shows that such a pair exists, but gives no values for $n$ and $N$.
+
+\step{Open questions.}
+\begin{enumerate}[label=\arabic*.]
+\item Corollary~\ref{finite} gives no values. Which explicit $n$ and $N$ are enough for a given central charge? For partition functions on all surfaces a bound on the genus is announced in \cite[Theorem 30.1]{Sh}.
+\item Do the entropies at one fixed order $n\ge3$, the same for all central charges, determine the theory if all numbers of intervals are allowed? At order two they do not.
+\item What do the entropies determine for full, non-chiral conformal field theories, where the spaces of blocks have higher dimension? There the Dirac fermion without a sum over spin structures and the boson at the self-dual radius have equal second R\'enyi entropies for any number of intervals \cite{HLR}.
+\item What survives in the von Neumann entropy, the limit $n\to1$?
+\end{enumerate}
+
+\step{Programs.} The folder \texttt{checks} contains programs that test the formulas of Sections~\ref{sec:algebra} to~\ref{sec:induction} in examples: the tails up to weight four and the pair coefficients for several free and Virasoro theories, the projection, the expansion \eqref{expansion}, Lemma~\ref{tail}, and the separation of distances.
+
+\begin{thebibliography}{CKLW}\small\setlength{\itemsep}{0pt}
+\bibitem[CaC]{CaC} P. Calabrese and J. Cardy, \emph{Entanglement entropy and quantum field theory}, J. Stat. Mech. (2004), P06002; arXiv:hep-th/0405152.
+\bibitem[CCT]{CCT} P. Calabrese, J. Cardy and E. Tonni, \emph{Entanglement entropy of two disjoint intervals in conformal field theory II}, J. Stat. Mech. (2011), P01021; arXiv:1011.5482.
+\bibitem[CC]{CC} S. Carpi and G. Codogni, \emph{Vertex operator algebras, partition functions and Teichm\"uller modular forms}, arXiv:2605.26972v1 (2026).
+\bibitem[CKLW]{CKLW} S. Carpi, Y. Kawahigashi, R. Longo and M. Weiner, \emph{From vertex operator algebras to conformal nets and back}, Mem. Amer. Math. Soc. 254 (2018), no. 1213; arXiv:1503.01260.
+\bibitem[CTT]{CTT} A. Coser, L. Tagliacozzo and E. Tonni, \emph{On R\'enyi entropies of disjoint intervals in conformal field theory}, J. Stat. Mech. (2014), P01008; arXiv:1309.2189.
+\bibitem[DGT]{DGT2} C. Damiolini, A. Gibney and N. Tarasca, \emph{Vertex algebras of CohFT-type}, in: Facets of Algebraic Geometry, Vol. I, Cambridge Univ. Press (2022), 164--189; arXiv:1910.01658.
+\bibitem[DM]{DM} C. Dong and G. Mason, \emph{Holomorphic vertex operator algebras of small central charge}, Pacific J. Math. 213 (2004), 253--266; arXiv:math/0203005.
+\bibitem[DZ]{DZ} C. Dong and W. Zhang, \emph{Rational vertex operator algebras are finitely generated}, J. Algebra 320 (2008), 2610--2614; arXiv:0806.2346.
+\bibitem[FPT]{FPT} F. F. Favale, G. P. Pirola and S. Torelli, \emph{Holomorphic 1-forms on the moduli space of curves}, Geom. Topol. 28 (2024), 3001--3022; arXiv:2009.10490.
+\bibitem[FS]{FS} D. Friedan and S. Shenker, \emph{The analytic geometry of two-dimensional conformal field theory}, Nuclear Phys. B 281 (1987), 509--545.
+\bibitem[G1]{G} B. Gui, \emph{Convergence of sewing conformal blocks}, Commun. Contemp. Math. 26 (2024), 2350007; arXiv:2011.07450v6.
+\bibitem[G2]{G2} B. Gui, \emph{Sewing and propagation of conformal blocks}, New York J. Math. 30 (2024), 187--230; arXiv:2110.04774.
+\bibitem[G3]{G3} B. Gui, \emph{Conformal blocks: vector bundle structures, sewing, and factorization}, arXiv:2605.17020v2 (2026).
+\bibitem[GZ]{GZ} B. Gui and H. Zhang, \emph{Analytic conformal blocks of $C_2$-cofinite vertex operator algebras II: Convergence of sewing and higher genus pseudo-$q$-traces}, Commun. Contemp. Math. 28 (2026), 2550085; arXiv:2411.07707v4.
+\bibitem[HLR]{HLR} M. Headrick, A. Lawrence and M. Roberts, \emph{Bose--Fermi duality and entanglement entropies}, J. Stat. Mech. (2013), P02022; arXiv:1209.2428.
+\bibitem[Ki]{Ki} F. Kirwan, \emph{Cohomology of moduli spaces}, arXiv:math/0305344 (2003).
+\bibitem[Ko]{Ko} M. Korkmaz, \emph{Low-dimensional homology groups of mapping class groups: a survey}, Turkish J. Math. 26 (2002), 101--114; arXiv:math/0307111.
+\bibitem[MW]{MW} J. McNamara and Z. Wang, \emph{Wormholes as red herrings: reflection positivity and the reconstruction of unitary quantum field theories}, arXiv:2607.01322 (2026).
+\bibitem[R]{I} E. Root, \emph{Two intervals cannot tell E8xE8 from Spin(32)/Z2, and many intervals can}, preprint, 30 December 2026.
+\bibitem[Sh]{Sh} Y. Shen, \emph{Finiteness and deformation rigidity of regular vertex operator algebras of CFT type}, preprint, version 2, 28 December 2026, \texttt{hexagonmath.org/2612.07761v2}.
+\bibitem[Wa]{Wa} D. K. Wagner, \emph{On theorems of Whitney and Tutte}, Discrete Math. 57 (1985), 147--154.
+\bibitem[Wh]{Wh} H. Whitney, \emph{Congruent graphs and the connectivity of graphs}, Amer. J. Math. 54 (1932), 150--168.
+\end{thebibliography}
+\end{document}

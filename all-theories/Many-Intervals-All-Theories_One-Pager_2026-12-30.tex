@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,amssymb,amsmath,tikz}
+\usepackage[margin=2.3cm,top=1.9cm,bottom=1.7cm]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\pagestyle{empty}
+\newcommand{\h}[1]{\medskip\textbf{#1}\par}
+\begin{document}
+{\Large\bfseries Many intervals determine every unitary holomorphic CFT}\\[3pt]
+Eli Root, Independent Researcher \quad 30 December 2026
+
+\h{The result}
+We prove that the vacuum R\'enyi entropies of arbitrarily many intervals determine every unitary holomorphic conformal field theory in two dimensions. Orders running through infinitely many powers of two are enough. Precisely, two unitary, strongly rational, holomorphic vertex operator algebras with the same central charge are isomorphic if their partition functions agree on the replica curves
+\[ w^n=\prod_{i=1}^N\frac{z-u_i}{z-v_i},\qquad n=2^b,\ \text{all }N. \]
+
+\h{Why it matters}
+Entanglement of the vacuum contains the whole theory: its fields, their dimensions and their operator products. Earlier we showed this for theories built from lattices and for the currents of any such theory. Replica curves are a thin family among all Riemann surfaces, so for these theories the statement is stronger than reconstruction from all surfaces. It implies the Reconstruction Conjecture of Carpi and Codogni for two unitary holomorphic theories. For all surfaces, a recent preprint of Shen announces reconstruction for all simple unitary vertex operator algebras.
+
+\h{The idea}
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.8cm,
+  sh/.style={line width=.7pt,gray!75!black},bg/.style={line width=1.1pt,red!65!black},iv/.style={line width=1.1pt,blue!60!black},
+  vx/.style={circle,draw=red!65!black,line width=1pt,fill=white,minimum size=15pt,inner sep=0pt,font=\footnotesize}]
+ \foreach \b/\y in {1/3.3,2/2.2,3/1.1,4/0} {
+   \foreach \k in {0,.18,.36,.54} {\draw[sh] (0,\y+\k)--(6.2,\y+\k);}
+   \foreach \x in {.5,.95} {\draw[bg] (\x,\y)--(\x,\y+.54); \foreach \k in {0,.18,.36,.54} {\fill[red!65!black] (\x,\y+\k) circle (1.3pt);}}
+   \node[left,font=\footnotesize] at (-.05,\y+.27) {batch $\b$};}
+ \foreach \x/\a/\c in {1.9/3.48/2.56,2.7/3.66/1.1,3.5/3.3/.36,4.3/2.2/1.64,5.0/2.38/.18,5.7/1.28/.54}
+   {\draw[iv] (\x,\a)--(\x,\c); \fill[blue!60!black] (\x,\a) circle (1.6pt); \fill[blue!60!black] (\x,\c) circle (1.6pt);}
+ \draw[->,line width=.9pt] (6.9,1.9)--(7.9,1.9);
+ \begin{scope}[xshift=8.7cm,yshift=1.3cm]
+  \coordinate (a) at (0,1.8); \coordinate (b) at (-1.6,-.95); \coordinate (c) at (1.6,-.95); \coordinate (d) at (0,.05);
+  \draw[iv] (a)--(b) (a)--(c) (a)--(d) (b)--(c) (b)--(d) (c)--(d);
+  \node[vx] at (a) {$1$}; \node[vx] at (b) {$2$}; \node[vx] at (c) {$3$}; \node[vx] at (d) {$4$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+A short interval inserts sums of products of fields on different sheets. New fields of weight $r$ first appear in pairs, mixed with products of fields already known. To separate them, we put many copies of a small experiment (red) inside a larger one, and join the copies by pairs of known fields (blue). The resulting networks measure the known fields in the presence of the unknown ones. This allows us to subtract the known part exactly and read off the new pair. Then we repeat with the next weight. The theory is finitely generated, so finitely many steps suffice.
+
+\h{Why believe it}
+The proof is complete and 20 pages long. Programs test the main formulas in examples. The step to check first is Proposition~18, where rotations found separately at each point are shown to be one isomorphism.
+
+\h{What it rests on}
+Published theorems on conformal blocks (Gui, Gui and Zhang), and the current algebra and the tensor lemma of our first paper, \emph{Two intervals cannot tell $E_8\times E_8$ from $\mathrm{Spin}(32)/\mathbb Z_2$, and many intervals can}. AI systems found, proved and cross-checked the result under the author's direction. No human expert has checked it yet.
+\end{document}

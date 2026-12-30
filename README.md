@@ -6,6 +6,8 @@ We prove that the vacuum Rényi entropies of two intervals, at every integer ord
 
 **Paper:** [PDF](Two-And-Many-Intervals_Paper_2026-12-30.pdf) · [one-page summary](Two-And-Many-Intervals_One-Pager_2026-12-30.pdf)
 
+**Second paper:** [Many intervals determine every unitary holomorphic conformal field theory](all-theories/README.md). It extends the result on many intervals from lattice theories to every unitary holomorphic theory.
+
 **Why it matters.** The two theories, named after the gauge groups of the supersymmetric heterotic strings, have the same spectrum. Headrick, Lawrence and Roberts ([2013](https://arxiv.org/abs/1209.2428)) asked how much of a theory can be learned from the entropies of several intervals. For chiral theories built from even unimodular lattices, the answer is everything.
 
 ![Panel a: two intervals on a line give equal entropies at every order, and four intervals give different entropies at order three. Panel b: six short intervals, each joining two of four copies of the theory, form a network with four vertices and six lines.](Two-And-Many-Intervals_Picture_2026-12-30.png)
@@ -25,7 +27,7 @@ We prove that the vacuum Rényi entropies of two intervals, at every integer ord
 
 ## Open questions
 
-1. Do the entropies of many intervals determine every holomorphic theory, including those without currents? We return to this question in separate work.
+1. Do the entropies of many intervals determine every holomorphic theory, including those without currents? The [second paper](all-theories/README.md) proves that they do for unitary theories.
 2. How many intervals, and which orders, are enough to separate two given lattices?
 3. How much of this survives in the von Neumann entropy, the limit n → 1?
 
@@ -35,6 +37,7 @@ We prove that the vacuum Rényi entropies of two intervals, at every integer ord
 - [One-page summary](Two-And-Many-Intervals_One-Pager_2026-12-30.pdf) (PDF, with [LaTeX source](Two-And-Many-Intervals_One-Pager_2026-12-30.tex))
 - [checks](checks): eight Python programs for the formulas and numbers in the paper. `python run_all.py` runs them all in about a minute
 - [lean](lean): the Lean files, with a [guide](lean/README.md) to rebuilding them
+- [all-theories](all-theories): the second paper, with its one-page summary and its own check programs
 
 ## Earlier work
 
