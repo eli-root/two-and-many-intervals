@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.6cm,top=2.7cm,bottom=2.5cm]{geometry}
+\usepackage{amssymb,mathtools,enumitem,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two intervals cannot tell E8xE8 from Spin(32)/Z2, and many intervals can},pdfauthor={Eli Root}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vev}[1]{\langle #1\rangle}
+\newcommand{\fh}{\hat f}
+\newcommand{\cc}{*}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+\makeatletter
+\def\ps@running{\ps@empty
+  \def\@oddhead{\footnotesize\scshape two intervals and many intervals\hfil\normalfont\footnotesize 30 December 2026}
+  \def\@evenhead{\@oddhead}
+  \def\@oddfoot{\hfil\footnotesize\thepage\hfil}\def\@evenfoot{\@oddfoot}}
+\makeatother
+\pagestyle{running}
+
+\title[]{Two intervals cannot tell E8xE8 from Spin(32)/Z2, and many intervals can}
+\author[]{Eli Root}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Two intervals cannot tell $E_8\times E_8$ from $\mathrm{Spin}(32)/\Z_2$,\\[3pt] and many intervals can}\\[9pt]
+Eli Root, Independent Researcher
+\end{center}
+\thispagestyle{running}
+\medskip
+
+\begin{quote}\small
+\textbf{Abstract.} We prove that the vacuum R\'enyi entropies of two intervals, at every integer order $n\ge2$, are the same for the $E_8\times E_8$ and $\mathrm{Spin}(32)/\Z_2$ chiral conformal field theories, and that the entropies of many intervals tell the two apart. More generally, the entropies of arbitrarily many intervals, at orders running through infinitely many powers of two, determine every theory built from an even unimodular lattice. For the pair above, a difference already appears for four intervals at order three, where we compute a Taylor coefficient exactly. For every unitary holomorphic theory, the entropies at infinitely many even orders determine the Lie algebra of currents and its levels. This separates all $71$ theories on Schellekens' list at central charge $24$. The proof turns short intervals into networks of current correlators, and these fix the correlators up to rotations.
+
+\smallskip
+\textbf{AI use.} AI systems found, proved and cross-checked these results under the author's direction. No human expert has checked them yet.
+\end{quote}
+
+\section{Introduction}
+
+How much of a quantum field theory can be read off from the entanglement of its vacuum? In a two-dimensional conformal field theory, the entropies of one interval depend only on the central charge \cite{HLW,CaC}. Several intervals see more. Their R\'enyi entropies are partition functions on Riemann surfaces of higher genus \cite{CCT,CTT}, and these involve the whole theory. Headrick, Lawrence and Roberts asked how much can be learned from these surfaces alone, and gave evidence that entropies distinguish theories if enough intervals are used \cite[Section 5.2.2]{HLR}. We answer the question for chiral theories built from lattices: the entropies determine the theory. For chiral holomorphic theories in general, they determine the currents.
+
+A sharp test is a pair of theories with the same spectrum. At central charge $16$ there are exactly two holomorphic theories \cite[Theorem 2]{DM2}. They come from the lattices $E_8\oplus E_8$ and $D_{16}^+$. Physicists call them $E_8\times E_8$ and $\mathrm{Spin}(32)/\Z_2$, after the gauge groups of the two supersymmetric heterotic strings \cite{GHMR}. Their characters are equal. We show that two intervals cannot tell them apart either, and that four intervals can.
+
+\step{Setting.} A \emph{holomorphic theory} here means a simple, strongly rational, unitary, holomorphic vertex operator algebra $V$ of CFT type. We leave out the trivial theory $V=\C$. The central charge $c$ is then a positive multiple of $8$. Lattices are positive definite throughout. An even unimodular lattice $L$ of rank $d$ gives such a theory $V_L$ with $c=d$. The currents, that is, the fields of weight one, form a Lie algebra $V_1$ with an invariant form.
+
+Let $A$ be a union of $N$ disjoint intervals $(u_i,v_i)$, and let $\rho_A$ be the reduced density matrix of the vacuum. The R\'enyi entropies are $S_n=\frac1{1-n}\log\Tr\rho_A^n$ for $n=2,3,\dots$. The replica trick turns $\Tr\rho_A^n$ into a partition function on the curve
+\begin{equation}\label{curve}
+ C:\quad w^n=\prod_{i=1}^N\frac{z-u_i}{z-v_i},\qquad\text{of genus }(n-1)(N-1).
+\end{equation}
+We call $C$ a \emph{replica curve of type $(n,N)$}, also when the end points are arbitrary distinct complex numbers. For a lattice theory, everything that depends on the lattice sits in a theta series (Section~\ref{sec:replica}):
+\begin{equation}\label{theta}
+\begin{split}
+ \Tr\rho_A^n&=\bigl(\text{a factor that depends only on } d,n,u_i,v_i\bigr)\cdot\Theta_L(\Omega_C),\\
+ \Theta_L(\Omega)&=\sum_{\ell\in L^g}\exp\Bigl(\pi i\sum_{a,b}\Omega_{ab}\,(\ell_a,\ell_b)\Bigr),
+\end{split}
+\end{equation}
+where $\Omega_C$ is the period matrix of $C$. If $L$ and $L'$ have the same rank, the equation $\Theta_L=\Theta_{L'}$ at $\Omega_C$ does not depend on the choice of cycles on $C$, and we say that $L$ and $L'$ \emph{agree on} $C$.
+
+\step{Results.} Two intervals see nothing beyond the central charge at $c=16$, and neither does the second R\'enyi entropy of any number of intervals.
+
+\begin{theorem}[two intervals]\label{two}
+The lattices $E_8\oplus E_8$ and $D_{16}^+$ agree on every replica curve with $N=2$ or $n=2$.
+\end{theorem}
+
+These curves are hyperelliptic, so Theorem~\ref{two} follows from a theorem of Poor \cite[Corollary 3.10]{P}. Section~\ref{sec:two} gives a short direct proof.
+
+\begin{theorem}[four intervals]\label{four}
+Let $R_L$ be the replica function of $V_L$, normalized to $1$ for short intervals (Section~\ref{sec:replica}). Take $n=3$ and four intervals with centres $z_i$ and lengths $t_i$. In the Taylor series of $R_{E_8\oplus E_8}-R_{D_{16}^+}$ in the lengths, the coefficient of $t_1^3t_2^3t_3^3t_4^3$ is
+\[
+ \frac{124436480}{4782969}\prod_{i<j}\frac1{(z_i-z_j)^{2}}\neq0 .
+\]
+\end{theorem}
+
+\begin{theorem}[many intervals determine the lattice]\label{lattice}
+Let $L$ and $L'$ be even unimodular lattices of the same rank. Suppose that, for infinitely many powers of two $n$ and for every $N$, they agree on all replica curves of type $(n,N)$. Then $L$ and $L'$ are isometric.
+\end{theorem}
+
+\begin{theorem}[many intervals determine the currents]\label{currents}
+Let $V$ and $U$ be holomorphic theories with the same $c$. Suppose that, for infinitely many even $n$ and for every $N$, their replica functions are equal. Then $V_1$ and $U_1$ are isomorphic as Lie algebras with invariant form. In particular their levels agree.
+\end{theorem}
+
+\begin{corollary}\label{cors}
+\textup{(a)} A lattice theory $V_L$ is determined among all holomorphic theories with the same $c$ by its replica functions with $n$ a power of two.
+\textup{(b)} Two holomorphic theories with $c=24$ and equal replica functions are isomorphic if one of them has a current. In particular the $71$ theories on Schellekens' list \cite{Sch} are all different to many intervals.
+\end{corollary}
+
+For the pair at $c=16$ the picture is as follows.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+intervals $N$ & order $n$ & genus & can the two theories be told apart?\\
+\midrule
+$2$ & any & $n-1$ & no (Theorem~\ref{two})\\
+any & $2$ & $N-1$ & no (Theorem~\ref{two})\\
+$3$ & $3$ & $4$ & no (Schottky and Igusa, see \cite{GSM})\\
+$4$ & $3$ & $6$ & yes (Theorem~\ref{four})\\
+$3$ & $4$ & $6$ & yes, numerically (Section~\ref{sec:four})\\
+\bottomrule
+\end{tabular}
+\end{center}
+Genus $6$ is the first case that can show a difference. Up to genus $4$ the two theta series agree on all curves, and since $5$ is prime, genus $5$ needs $N=2$ or $n=2$.
+
+\step{The main idea.} The $n$ sheets of a replica curve act like $n$ independent samples of the theory, and a short interval ties them together. To leading order it inserts products $J_a\cdot J_{a+d}$ of currents on sheets $a$ and $a+d$, for all $d$ at once. We call $d$ the \emph{distance} between the two sheets. Proposition~\ref{dist} separates the contributions of different distances. We can then choose one distance for each interval, so that together they single out one way of joining sheets by intervals. The result is a network (Figure~\ref{fig:network}): each sheet carries a current correlator, and each interval sums over one current index. Lemma~\ref{tensor} shows that networks which stay connected when any two vertices are removed fix the correlators up to rotations. The correlators give the Lie algebra of currents. To find the lattice, we use some of the intervals to join the $n$ sheets in pairs into $n/2$ tori. On a torus the currents also see the charges, and the charges give back the lattice.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=5pt]},
+  sheet/.style={line width=.8pt,gray!75!black},
+  iv/.style={line width=1.1pt,blue!60!black},
+  dot/.style={circle,fill=blue!60!black,inner sep=1.4pt},
+  vx/.style={circle,draw,line width=.8pt,fill=white,minimum size=17pt,inner sep=0pt,font=\footnotesize}]
+ \foreach \s/\y in {1/2.7,2/1.8,3/0.9,4/0} {\draw[sheet] (0,\y)--(5.6,\y); \node[left,font=\footnotesize] at (-0.05,\y) {sheet $\s$};}
+ \foreach \x/\a/\b/\e in {0.55/2.7/1.8/1,1.45/2.7/0.9/2,2.35/2.7/0/3,3.25/1.8/0.9/4,4.15/1.8/0/5,5.05/0.9/0/6}
+  {\draw[iv] (\x,\a)--(\x,\b); \node[dot] at (\x,\a) {}; \node[dot] at (\x,\b) {}; \node[font=\footnotesize] at (\x,-0.42) {$z_\e$};}
+ \draw[->,line width=.9pt] (6.35,1.35)--(7.45,1.35);
+ \begin{scope}[xshift=10.1cm,yshift=1.05cm]
+  \coordinate (a) at (0,1.95); \coordinate (b) at (-1.75,-1.0); \coordinate (c) at (1.75,-1.0); \coordinate (d) at (0,0.05);
+  \draw[iv] (a)--node[left,black,font=\footnotesize,xshift=-1pt]{$z_1$}(b);
+  \draw[iv] (a)--node[right,black,font=\footnotesize,xshift=1pt]{$z_2$}(c);
+  \draw[iv] (a)--node[right,black,font=\footnotesize,xshift=-1pt]{$z_3$}(d);
+  \draw[iv] (b)--node[below,black,font=\footnotesize]{$z_4$}(c);
+  \draw[iv] (b)--node[above,black,font=\footnotesize]{$z_5$}(d);
+  \draw[iv] (c)--node[above,black,font=\footnotesize]{$z_6$}(d);
+  \node[vx] at (a) {$1$}; \node[vx] at (b) {$2$}; \node[vx] at (c) {$3$}; \node[vx] at (d) {$4$};
+ \end{scope}
+\end{tikzpicture}
+\caption{From short intervals to a network. Left: one term in the sum over sheets. Six short intervals at $z_1,\dots,z_6$ each join two of four sheets by a product of currents. Right: the network they form. Each vertex is the correlator of the three currents on one sheet, and each edge is a summed index.}
+\label{fig:network}
+\end{figure}
+
+\step{Relation to earlier work.} Codogni found more pairs of lattices that agree on all hyperelliptic curves, including rank $24$ lattices with equally many roots \cite[Theorem 6.1]{C}. If \emph{all} curves are allowed, much more is known. Codogni and Shepherd-Barron proved that some curve separates any two even unimodular lattices \cite[Corollary 1.5]{CSB}. Gaberdiel and Volpato showed that the partition functions determine the affine symmetry \cite[Section 5.2]{GV}. Carpi and Codogni proved that they determine the unitary theory for holomorphic lattice theories and for $c=24$ with $V_1\ne0$ \cite[Theorems 13.9 and 14.2]{CC}. A recent preprint of Shen announces that the partition functions on all curves determine every simple unitary vertex operator algebra \cite[Theorem 30.16]{Sh}. McNamara and Wang proved that a unitary quantum field theory without gravitational anomaly is determined by its partition functions on closed manifolds \cite[Theorem 1.1]{MW}. Shepherd-Barron proved that the difference for $E_8\oplus E_8$ and $D_{16}^+$ does not vanish identically on the trigonal curves of genus $6$ with a point of total ramification \cite[Corollary 3.9]{SB}, a family that contains the replica curves with $n=3$ and $N=4$. Theorems~\ref{lattice} and~\ref{currents} show that the replica curves alone are enough.
+
+\step{Plan.} Section~\ref{sec:replica} relates entropies to replica functions and theta series. Section~\ref{sec:two} proves Theorem~\ref{two}. Sections~\ref{sec:sheets} to~\ref{sec:proofs} prove Theorems~\ref{lattice} and~\ref{currents}. Section~\ref{sec:four} proves Theorem~\ref{four}, and Section~\ref{sec:limits} discusses open questions.
+
+\section{From entropies to replica functions}\label{sec:replica}
+
+\step{Replica functions.} One interval of length $1$ centred at $0$ gives the curve $w^n=(X+\frac12)/(X-\frac12)$, a sphere with coordinate $w$. It has $n$ points over $X=\infty$, at $w=\zeta^j$ with $\zeta=e^{2\pi i/n}$ and $j\in\Z/n$, and $\xi=1/X$ is a local coordinate at each of them. Placing states $a_j\in V$ at these $n$ points gives a sphere correlator, that is, a linear functional on $V^{\otimes n}$. The invariant bilinear form turns it into a vector $\sum_h\Phi^{(h)}$ with $\Phi^{(h)}\in V^{\otimes n}$ of weight $h$ and $\Phi^{(0)}=\one$. Let $\Phi_t=\sum_h t^h\Phi^{(h)}$. For intervals with centres $z_i$ and lengths $t_i$ the \emph{replica function} is
+\[
+ R_V(t,z)=\vev{\Phi_{t_1}(z_1)\cdots\Phi_{t_N}(z_N)},
+\]
+the vacuum expectation value in $V^{\otimes n}$. It is a power series in $t_1,\dots,t_N$, and its coefficients are rational functions of the $z_i$. This is the usual short-interval expansion \cite[Section 4.1]{Hea}, \cite[Section 3]{CCT}: seen from far away, a short interval is a sum of local operators on the $n$ sheets. The replica trick \cite{CaC} for a chiral theory then says, in the scaling limit where the cutoff is much shorter than all intervals and gaps,
+\begin{equation}\label{rule}
+ \Tr\rho_A^n=\kappa_n^N\prod_i t_i^{-\frac c{12}(n-\frac1n)}\;R_V(t,z),
+\end{equation}
+where $\kappa_n$ is the usual non-universal constant, which depends on the cutoff. We compare theories at the same $\kappa_n$. This rule is our link between entropies and replica functions. Theorems~\ref{two} to~\ref{currents} are statements about $\Theta_L$ and $R_V$.
+
+Now let $V$ and $U$ have the same $c$, and suppose that for fixed $n$ and $N$ their entropies $S_n$ differ by a constant as the intervals move. By \eqref{rule} the ratio $R_V/R_U$ is constant, and it is $1$ since both functions tend to $1$ for short intervals. So the entropies on real intervals determine $R_V$. For a chiral theory the entropies thus give $R_V$ itself. For the non-chiral theory $V\otimes\overline V$ the rule gives $|R_V|^2$. This carries the same information, because $R_V$ is real on real intervals and positive for short ones. It is real because complex conjugation reverses the cyclic order of the sheets, and this does not change $R_V$.
+
+\step{Lattice theories.} The next lemma proves \eqref{theta}. We state it for general gluings, because Section~\ref{sec:proofs} needs a second case. Let $\Gamma$ be a finite connected graph. Take a sphere for each vertex and, for each end of each edge, a marked point on that sphere with a local coordinate. Glue the two discs of each edge $e$ by $uv=q_e$. For small $q_e\ne0$ the result is a curve $X_q$ whose genus is the first Betti number of $\Gamma$. Let $F_L(q)$ be the power series obtained by placing a homogeneous basis $(a)$ of $V_L$ at one end of each edge and the dual basis at the other end, weighting with $q_e^{\mathrm{wt}(a)}$, multiplying the sphere correlators, and summing. For the complete bipartite graph on $n$ sheets and $N$ short intervals, with $q_e=t_i$ on all edges at the interval $i$, one gets $X_q=C$ and $F_L=R_{V_L}$.
+
+\begin{lemma}[free bosons]\label{boson}
+$F_L(q)=H(q)^d\,\Theta_L(\Omega_{X_q})$ if the $a$-cycles on $X_q$ are chosen among the neck circles. The power series $H$ has constant term $1$ and does not depend on $L$.
+\end{lemma}
+
+\begin{proof}
+For Schottky coordinates this is \cite[Proposition 6.9]{TW} and \cite[Theorem 7.4]{CC}. The following proof covers all local coordinates. Decompose $V_L=\bigoplus_{\lambda\in L}M_\lambda$ into Fock spaces. The bilinear form pairs $M_\lambda$ with $M_{-\lambda}$, and momentum is conserved at each vertex. So $F_L=\sum_\ell F_\ell$, where $\ell\in H_1(\Gamma,\Z)\otimes L$ gives the momentum $\ell_e$ through each edge. All components are spheres, so the $a$-cycles can indeed be chosen among the neck circles, and then $H_1(\Gamma,\Z)\otimes L=L^g$. Put $E(\ell)=\pi i\sum\Omega_{ab}(\ell_a,\ell_b)$. The claim is $F_\ell=F_0\,e^{E(\ell)}$. This proves the lemma, since $F_0=H^d$ with $H$ the series of the rank one Heisenberg algebra.
+
+Let $m_\ell$ be the holomorphic one-form on $X_q$ with values in $L\otimes\C$ and $\oint_e m_\ell=2\pi i\,\ell_e$ around every neck. A holomorphic one-form is determined by these integrals. So for small $q$ (or as power series in $q$) the current $J$ in the sector $\ell$ satisfies $\vev{J(x)}_\ell=m_\ell(x)$ and $\vev{J(x)J(y)}_\ell-\vev{J(x)J(y)}_0=m_\ell(x)\,m_\ell(y)$. Hence the stress tensor $\frac12{:}J\!\cdot\!J{:}$ has expectation values that differ by $\frac12(m_\ell,m_\ell)$. The operator $q_e\partial_{q_e}$ inserts $L_0=\frac1{2\pi i}\oint u\,T(u)\,du$ at the neck $e$, so
+\[
+ q_e\frac{\partial}{\partial q_e}\log\frac{F_\ell}{F_0}=\frac1{2\pi i}\oint_e\frac{u\,(m_\ell,m_\ell)}{2\,du}=q_e\frac{\partial}{\partial q_e}E(\ell).
+\]
+The last step is Rauch's formula for the variation of periods \cite{Fay}. Here is a direct proof. Away from the necks $q_e\partial_{q_e}m_\ell=dG$, where $G$ is single-valued on each sphere, because the integrals around the necks do not change. At a neck $e'$ let $G_+$ and $G_-$ be the values of $G$ on the $u$-side and the $v$-side. Comparing the two sides at fixed $u$, one finds that $k_{e'}:=G_+-G_-+\delta_{ee'}\,u\,m_\ell/du$ is constant. Differentiating $2E(\ell)$, which is the integral of $m_\ell$ over the $b$-cycle dual to $\ell$, gives $2\,q_e\partial_{q_e}E(\ell)=\sum_{e'}(\ell_{e'},k_{e'})$. The integrals of $(G,m_\ell)$ over all boundary circles sum to zero, so $2\pi i\sum_{e'}(\ell_{e'},k_{e'})=\oint_eu\,(m_\ell,m_\ell)/du$. (For one sphere glued to itself at $0$ and $\infty$ with the coordinates $u$ and $1/u$, one has $m_\ell=\ell\,du/u$ and $E(\ell)=\frac12(\ell,\ell)\log q$.)
+
+So $F_\ell=c(\ell)F_0e^{E(\ell)}$ with $c(\ell)$ independent of $q$.
+
+To see that $c(\ell)=1$, compare leading terms in $q$. Let $\eps$ be a bimultiplicative cocycle with values $\pm1$ and $\eps(\lambda,\lambda)=(-1)^{(\lambda,\lambda)/2}$, so that $\eps(\lambda,\mu)\,\eps(\mu,\lambda)=(-1)^{(\lambda,\mu)}$. The leading term of $F_\ell$ is a product over vertices of $\vev{\prod_k e^{\lambda_k}(p_k)}=\prod_{j<k}\eps(\lambda_j,\lambda_k)(p_j-p_k)^{(\lambda_j,\lambda_k)}$, where $\lambda_k$ are the momenta entering at the points $p_k$, and $e^{\lambda}$, $e^{-\lambda}$ are dual to each other. The leading term of $e^{E(\ell)}$ comes from integrating $m_\ell=\sum_k\lambda_k\,dz/(z-p_k)$ on each sphere. Both are quadratic functions of $\ell$.
+
+They have the same polarization. To see this, take two flows with momenta $\lambda_k$ and $\mu_k$ entering at $p_k$. For $e^{E}$, integrating the form $m$ of the first flow over the $b$-cycle dual to the second gives the factor $\prod_{j\ne k}(p_j-p_k)^{(\mu_j,\lambda_k)}$ at each vertex. For $F_\ell$ the factor is
+\[
+ \prod_{j<k}\eps(\lambda_j,\mu_k)\,\eps(\mu_j,\lambda_k)\,(p_j-p_k)^{(\lambda_j,\mu_k)+(\mu_j,\lambda_k)} .
+\]
+Here put $\eps(\lambda_j,\mu_k)=(-1)^{(\lambda_j,\mu_k)}\eps(\mu_k,\lambda_j)$. The sign turns $(p_j-p_k)^{(\lambda_j,\mu_k)}$ into $(p_k-p_j)^{(\mu_k,\lambda_j)}$, so the powers become those for $e^{E}$. What remains is $\prod_{j\ne k}\eps(\mu_j,\lambda_k)=\prod_j\eps(\mu_j,\lambda_j)$, because the $\lambda_k$ sum to zero at the vertex. These signs cancel in pairs, because the two ends of an edge carry opposite momenta. The powers of $q_e$ and the scales of the local coordinates enter both polarizations in the same way.
+
+So the quotient of the two leading terms is a homomorphism from the group of flows to $\C^\times$, and it is enough to take $\ell=\gamma\otimes\lambda$ with a simple cycle $\gamma$. Then each sphere on $\gamma$, entered at $p$ and left at $p'$, contributes $(-1)^{(\lambda,\lambda)/2}(p-p')^{-(\lambda,\lambda)}$ on both sides, and the scales of the local coordinates enter both sides in the same way.
+\end{proof}
+
+By Lemma~\ref{boson}, $R_{V_L}/R_{V_{L'}}=\Theta_L(\Omega_C)/\Theta_{L'}(\Omega_C)$ if $L$ and $L'$ have equal rank. This ratio is a meromorphic function of the end points $u_i,v_i$. If it is $1$ for all ordered real intervals, it is $1$ for all distinct complex end points, because these form a connected space. So one may move end points into any position, and Theorem~\ref{lattice} is a statement about real entropies.
+
+\section{Two intervals: the proof of Theorem~\ref*{two}}\label{sec:two}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+For $n=2$ the curve \eqref{curve} is a double cover of the $z$-line. For $N=2$ the equation is quadratic in $z$, so $C$ is a double cover of the $w$-line. Both are hyperelliptic. So let $C$ be the curve $y^2=\prod_{i=1}^{2g+2}(x-a_i)$. For a set $S\subset\{1,\dots,2g+2\}$ with $g+1$ elements and complement $S^c$, put
+\[
+ P_S=\prod_{\substack{i<j\\ i,j\in S}}(a_i-a_j)^2\prod_{\substack{i<j\\ i,j\in S^c}}(a_i-a_j)^2 .
+\]
+By Thomae's formula (see \cite[(13)]{BB}) there is a number $\mu\ne0$ such that $\theta^8=\mu P_S$ for one even theta constant of $C$ for each splitting $\{S,S^c\}$, and all other even theta constants vanish. Now $\Theta_{E_8}=2^{-g}\sum\theta^8$ and $\Theta_{D_{16}^+}=2^{-g}\sum\theta^{16}$, with sums over even characteristics. So
+\[
+ \Theta_{E_8\oplus E_8}-\Theta_{D_{16}^+}=2^{-2g}\mu^2D_g,\qquad D_g=\Bigl(\sum_{\{S,S^c\}}P_S\Bigr)^2-2^g\sum_{\{S,S^c\}}P_S^2 .
+\]
+We show $D_g=0$ by induction on $g$. For $g=0$ there is one splitting, and $D_0=1-1=0$. Let $g\ge1$ and set $a_1=a_2$. Then $P_S=0$ unless $S$ separates $1$ and $2$. Each splitting of the remaining $2g$ points comes from two such $S$, and for both $P_S$ is $\prod_{i\ge3}(a_1-a_i)^2$ times its value for the smaller set. So $D_g|_{a_1=a_2}=4\prod_{i\ge3}(a_1-a_i)^4\,D_{g-1}=0$. The polynomial $D_g$ is symmetric, hence even in $a_1-a_2$, so it is divisible by $(a_1-a_2)^2$. By symmetry it is divisible by $\prod_{i\ge2}(a_1-a_i)^2$, which has degree $4g+2$ in $a_1$. But $D_g$ has degree at most $4g$ in $a_1$. So $D_g=0$.
+\end{proof}
+
+\section{Separating the distances between sheets}\label{sec:sheets}
+
+Choose a basis $J^a$ of $V_1$ with $J^a(z)J^b(0)\sim\delta_{ab}z^{-2}+i\sum_cf_{abc}J^c(0)z^{-1}$ and $f$ real and antisymmetric. Let $J^a_i$ be the current on sheet $i\in\Z/n$, and let $T$ be the stress tensor of $V^{\otimes n}$. For an even function $F$ on $\Z/n$ put
+\[
+ X_F=\tfrac12\sum_{i,j}F(i-j)\sum_a{:}J^a_iJ^a_j{:}\,.
+\]
+Let $e_j$ be the function that is $1$ at $\pm j$ and $0$ elsewhere, and let $s(d)=\sin^{-2}(\pi d/n)$ for $d\neq0$, $s(0)=0$. Then $S:=\sum_ds(d)=(n^2-1)/3$.
+
+\begin{lemma}\label{second}
+$\Phi^{(1)}=0$ and $-4n^2\,\Phi^{(2)}=Y$ with $Y=X_s-S\,T$.
+\end{lemma}
+
+\begin{proof}
+The local uniformizations are $w_j(\xi)=\zeta^j\bigl(\frac{1+\xi/2}{1-\xi/2}\bigr)^{1/n}$. One-point functions of currents vanish. Two currents on different sheets have the correlator $w_i'w_j'/(w_i-w_j)^2=-s(i-j)/4n^2$ at $\xi=0$, and the two signs from the bilinear form on $V_1$ cancel. On one sheet, a state of weight $2$ has a non-zero expectation value only through $T$. It is $\frac c{12}\{w_j,\xi\}=\frac c{24}(1-n^{-2})$. Dividing by the norm $c/2$ gives the coefficient $\frac1{12}(1-n^{-2})$ of $T$.
+\end{proof}
+
+So $R_V$ determines all correlators $\vev{Y(z_1)\cdots Y(z_m)}$: they are the coefficients of $\prod t_i^2$, up to known factors. For two fields of weight $2$ let $A\star B$ be half the coefficient of $z^{-2}$ in $A(z)B(0)$. Letting points collide, we see that $R_V$ also determines the correlators of all fields built from $Y$ by linear combinations and $\star$.
+
+The field $Y$ mixes all distances, and it also contains the stress tensor. The next proposition separates the distances and removes the stress tensor. The idea is that the fields $X_F$, taken separately for the different parts of $V_1$, span together with $T$ a finite-dimensional commutative algebra under $\star$, and that $Y$ generates almost all of it.
+
+\begin{proposition}\label{dist}
+Let $n=2A$ with $A\ge5$, and let $V,U$ be two holomorphic theories. There is an expression in $Y$, built from linear combinations and $\star$ and the same for both theories, that equals $X_{e_j}-X_{e_k}$. This holds for all $0<j,k<A$.
+\end{proposition}
+
+\begin{proof}
+Split $V_1$ into the centre and the simple ideals, and group the simple ideals by $h=h^\vee/k$, where $k$ is the level. The centre has $h=0$. Use the finite list of all $h$ that occur in $V$ or $U$. Let $B_h$ be the space of even functions on $\Z/n$ with the product
+\begin{equation}\label{star}
+ F\star G=F\cc G+h\bigl(F(0)G+G(0)F-FG\bigr),
+\end{equation}
+where $\cc$ is convolution. Wick contraction shows that $X_F\star X_G=X_{F\star G}$ for the currents of the group $h$. One shared current gives the convolution. Two shared currents with simple poles give $-hFG$, since $\sum f_{abc}f_{abd}=2h\,\delta_{cd}$. The products with $F=e_0$ are Sugawara's formula $X_{e_0}=(1+h)T_h$, where $T_h$ is the stress tensor of the group. Different groups have product $0$. So the fields $X_F$ of all groups, together with $T_\perp=T-\sum_hT_h$, form an image of the algebra $\mathcal B=\bigoplus_hB_h\oplus\R$. The generator $Y$ comes from the element with components $Y_h=s-S\,T_h$, and $-S$ in the last factor. Here $T_h$ also denotes the function $e_0/(1+h)$ that gives the field $T_h$.
+
+\emph{One group.} The map $\chi_h(F)=\sum_dF(d)+hF(0)$ is multiplicative for \eqref{star}, and $\chi_h(Y_h)=S-S=0$. Let $K_h=\ker\chi_h$. We claim that $Y_h$ generates $K_h$. Summing the residues of $n\cot(nx)\sin^{-2}(x)\sin^{-2k}(x_0-x)$ over a period, with $x_0=\pi d/n$, gives for $d\ne0$
+\[
+ s\cc s^k=-(k+1)(2k+1)\,s^{k+1}+(\text{a combination of }s,\dots,s^k).
+\]
+In \eqref{star} the leading coefficient becomes $-(k+1)(2k+1)-h\neq0$. So $s$ and the unit $T_h$ generate all powers of $s$ up to values at $0$. As $s$ takes $A$ distinct values on $\{1,\dots,A\}$, they generate $B_h$. Leaving out the unit lowers the dimension by at most one, and everything generated by $Y_h$ lies in $K_h$. This proves the claim.
+
+\emph{$K_h$ is simple for $h>0$.} The form $\sum_{d\ne0}F(d)G(d)+(1+h)F(0)G(0)$ is positive and invariant, so $K_h$ is an orthogonal sum of simple ideals. Let $x=e_A$ and $c=x-T_h\in K_h$. Then $c\star c=-(2+h)c$. Multiplication by $c$ has the eigenvalues $0$ and $-(2+h)$ on the span of $e_0$ and $x$. For $0<j<A$ we have $c\star e_j=e_{A-j}-e_j$, which gives only the eigenvalues $0$ and $-2$. So $-(2+h)$ occurs only once. Hence $c$ lies in one simple ideal. The ideal generated by $c$ is $K_h$: modulo this ideal, $T_h\equiv x$ and $e_{A-j}\equiv e_j$, and for $j\ne A/2$
+\[
+ 0\equiv(e_j-e_{A-j})\star e_j=2(e_0-x)+(e_{2j}-e_{A-2j})-h\,e_j\equiv h(2x-e_j).
+\]
+So $e_j\equiv2x$. If $A$ is even, then $A\ge6$ and $e_1\star e_{A/2-1}=e_{A/2}+e_{A/2-2}$ gives $e_{A/2}\equiv2x$ as well. The quotient of $B_h$ has dimension at most one.
+
+\emph{The other factors.} For $h=0$ the Fourier transform identifies $K_0$ with $\R^A$, and $Y_0$ has the components $-2r(n-r)$, $1\le r\le A$. These are distinct and non-zero. None equals $-S$, because $6r(n-r)$ is even and $n^2-1$ is odd. For $h>0$ the trace of multiplication by $Y_h$ on $K_h$ is a constant independent of $h$ minus $h\sum_{j=1}^As(j)$. So for different positive $h,h'$ no isomorphism $K_h\to K_{h'}$ takes $Y_h$ to $Y_{h'}$. The factors coming from $h=0$ and from $T_\perp$ have dimension one, while $\dim K_h=A$.
+
+\emph{All factors together.} The element $Y$ therefore projects to generators of simple algebras with non-zero product, and no isomorphism between two of these takes one generator to the other. By Goursat's argument, $Y$ generates their whole product $\bigoplus_hK_h\oplus\R$. (Add one factor at a time. If the enlarged product were not generated, the new factor would be a quotient of the previous product. Then it would be isomorphic to one of the earlier factors, with matching generators.) Now $\chi_h(e_j-2e_A)=0$. So the element with components $e_j-2e_A$ for every $h$ and $0$ in the last factor is generated, and it gives $X_{e_j}-2X_{e_A}$. Take differences.
+\end{proof}
+
+\section{Networks fix the correlators}\label{sec:graphs}
+
+\step{Setting.} Let $W$ be a finite-dimensional Euclidean space and let $\varphi$ be a $W$-valued field with $\vev\varphi=0$ whose correlators at distinct points of a real interval $I$ are real and continuous and do not depend on the order of the fields. Let $C_k(z_1,\dots,z_k)\in W^{\otimes k}$ be its connected correlators. Take $M$ independent copies $\varphi_a$, $a\in\Z/M$, and let
+\[
+ O_d(z)=\sum_{a\in\Z/M}\varphi_a(z)\cdot\varphi_{a+d}(z),\qquad 0<|d|<M/2 .
+\]
+We also allow the twisted case $\varphi_{a+M}=-\varphi_a$ if all correlators of an odd number of fields vanish. It occurs for the tori in Section~\ref{sec:proofs}. For the currents of $V^{\otimes n}$ we have $M=n$ and $X_{e_d}=O_d$. Their correlators are rational functions with poles only at coinciding points, so they are continuous at distinct points. They are real for the compact real form of $V_1$, which changes the dot product by a sign.
+
+\begin{proposition}\label{network}
+Let $\varphi,\varphi'$ be two such fields with $\dim W=\dim W'$. Suppose that for infinitely many $M$ all correlators of differences $O_d-O_r$ at distinct points agree. Let $I_0\subset I$ be a countable dense subset. Then there are isometries $g_z:W\to W'$, $z\in I_0$, with
+\[
+ C'_k(z_1,\dots,z_k)=(g_{z_1}\otimes\dots\otimes g_{z_k})\,C_k(z_1,\dots,z_k)
+\]
+for all $k\ge3$ and all distinct $z_1,\dots,z_k\in I_0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Which graphs contribute.} Expand $\vev{\prod_{e=1}^mO_{d_e}(z_e)}$ into connected correlators. Each term partitions the $2m$ factors into blocks, and all factors in a block must lie in the same copy. Make a graph $G$ with one vertex for each block and one edge for each $e$. Blocks are not empty, so $G$ has no isolated vertices. Let $W_G$ be the contraction of the tensors $C_k$ along $G$. The copies $a$ assigned to the vertices must differ by $d_e$ along each edge. If $M>\sum|d_e|$, such assignments exist exactly when $d$ lies in the space $D_G\subset\Q^m$ of all vectors of differences of vertex labels, and there are $M^{b_0(G)}$ of them, where $b_0(G)$ is the number of components. So
+\[
+ \Bigl\langle\prod_eO_{d_e}(z_e)\Bigr\rangle=\sum_GM^{b_0(G)}\,[d\in D_G]\,W_G .
+\]
+In the twisted case choose integer labels. The signs cancel, because every vertex has even degree. Loops do not occur, since $d_e\ne0$.
+
+\emph{Differences.} We only know the correlators of $\prod_e(O_{d_e}-O_{r_e})$. Choose positive integers $r_1,\dots,r_m$, each larger than the sum of all $|d_e|$ and of the earlier $r$'s, and then $M>2\sum_er_e$. If $G$ has a bridge $e$, the condition $[d\in D_G]$ does not depend on $d_e$, so $G$ drops out of the alternating sum. If $G$ has no bridge, replacing some of the $d_e$ by $r_e$ violates the condition, since the largest replaced entry lies on a cycle and cannot be cancelled there. So exactly the terms $M^{b_0(G)}[d\in D_G]W_G$ with $G$ bridgeless remain.
+
+\emph{Separating the graphs.} For each space $D$ among the finitely many $D_G$, choose an integral $d\in D$ with non-zero entries that lies in no $D_G$ except those that contain $D$. By induction from the largest spaces downwards we obtain the sums $\sum_{D_G=D}M^{b_0(G)}W_G$. Now let $G_0$ be a graph that is $3$-connected with at least four vertices after parallel edges are merged. By a theorem of Whitney \cite{Wh}, \cite[(2.2)]{Wa} such a graph is determined by its cycles among all graphs without isolated vertices. So every $G$ with $D_G=D_{G_0}$ is $G_0$ with the same edge labels, up to reversing edges. So we obtain $W_{G_0}$. It is continuous as long as the edges at each vertex carry distinct points. By taking limits we may therefore let edges of $G_0$ without a common vertex carry the same point $z$.
+
+\emph{End of the proof.} So $W_{G_0}=W'_{G_0}$ for all these $G_0$. For finitely many points of $I_0$ and finitely many $k$, apply Lemma~\ref{tensor} below, with the points $z$ as colours and the correlators $C_k(z_1,\dots,z_k)$, $k\ge3$, as tensors. It gives the isometries $g_z$. For all of $I_0$ use compactness of the product of the orthogonal groups.
+\end{proof}
+
+\step{The tensor lemma.} Let $X$ be a finite set of colours with a Euclidean space $W_x$ for each $x\in X$. Consider a finite family of real tensors $T_\alpha\in\bigotimes_{x\in X_\alpha}W_x$, where $X_\alpha\subset X$ has at least three elements. So the slots of one tensor have different colours. A \emph{closed contraction} takes copies of the tensors as vertices and pairs all slots, always two slots of the same colour. This gives a graph. Call the contraction \emph{rigid} if the graph has at least four vertices and is $3$-connected after parallel edges are merged.
+
+\begin{lemma}\label{tensor}
+Let $(T_\alpha)$ and $(T'_\alpha)$ be two such families with the same sets $X_\alpha$ and with $\dim W_x=\dim W'_x$. If all rigid contractions agree, there are isometries $g_x:W_x\to W'_x$ that take $T_\alpha$ to $T'_\alpha$ for all $\alpha$.
+\end{lemma}
+
+The idea of the proof is to replace a graph by a cyclic cover with several layers (Figure~\ref{fig:cover}). The cover is rigid, and the contractions along the covers of one graph are the traces of the powers of one matrix.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=5pt]},
+  tr/.style={line width=1.4pt,blue!60!black},
+  ch/.style={line width=.9pt,red!65!black},
+  vx/.style={circle,draw,line width=.8pt,fill=white,minimum size=11pt,inner sep=0pt}]
+ \begin{scope}
+  \node[vx] (a) at (0,.9) {}; \node[vx] (b) at (0,-.9) {};
+  \draw[tr] (a)--(b);
+  \draw[ch,->] (a) to[bend right=60] (b); \draw[ch,->] (b) to[bend right=60] (a);
+ \end{scope}
+ \draw[->,line width=.9pt] (1.5,0)--(2.6,0);
+ \begin{scope}[xshift=4.6cm]
+  \foreach \i in {1,2,3,4} {\node[vx] (t\i) at (2*\i-2,.9) {}; \node[vx] (d\i) at (2*\i-2,-.9) {}; \draw[tr] (t\i)--(d\i);
+   \node[font=\footnotesize] at (2*\i-2,-1.45) {layer $\i$};}
+  \foreach \i/\j in {1/2,2/3,3/4} {\draw[ch,->] (t\i)--(d\j); \draw[white,line width=4pt,shorten <=9pt,shorten >=9pt] (d\i)--(t\j); \draw[ch,->] (d\i)--(t\j);}
+  \draw[ch] (t4)--(6.9,.09); \draw[ch] (d4)--(6.9,-.09);
+  \draw[ch,->] (-.9,.09)--(d1); \draw[ch,->] (-.9,-.09)--(t1);
+ \end{scope}
+\end{tikzpicture}
+\caption{A cyclic cover. Left: a graph that is not rigid, with a spanning tree (blue) and two oriented chords (red). Right: its cover with four layers. The tree is repeated in every layer, and the chords lead to the next layer, from layer $4$ back to layer $1$. The cover stays connected when any two vertices are removed.}
+\label{fig:cover}
+\end{figure}
+
+\begin{proof}
+If \emph{all} closed contractions agree, the lemma holds: they span the invariant polynomials of $\prod_xO(W_x)$ by the first fundamental theorem \cite[Theorem 4.8]{LZ}, and invariant polynomials separate the orbits of a compact group. It is enough to treat a connected contraction. Let $G$ be its graph. It has no loops, and every vertex has degree at least three.
+
+\emph{The cover.} Choose a spanning tree $T$ of $G$ and call the other edges chords. Orient the chords so that at every vertex the numbers of incoming and outgoing chords differ by at most one. (Join the vertices with an odd number of chords to one extra vertex, and orient along Euler circuits.) So a vertex with at least two chords has an incoming and an outgoing one. In particular this holds at the leaves of $T$. For $m\ge2$ let $G_m$ be the graph with vertices $(v,i)$, $i\in\Z/m$, that has a copy of $T$ in every layer $i$ and, for every chord from $v$ to $v'$, an edge from $(v,i)$ to $(v',i+1)$. Put the tensor of $v$ at every vertex $(v,i)$. Then $G_m$ is again a closed contraction.
+
+\emph{$G_m$ is rigid for $m\ge4$.} Remove two vertices, and call a layer complete if it has lost none. Complete layers are connected, and two complete layers next to each other are joined by a chord.
+\begin{itemize}
+\item Suppose that both vertices were in one layer. The other layers are complete and connected to each other. Each remaining piece of the damaged tree was joined to the removed vertices by at most two edges, so it contains a vertex of degree at most two in $T$. This vertex has a chord, which leads to a complete layer.
+\item Suppose that the vertices were in two layers. Each remaining piece of a damaged tree was joined to the removed vertex by one edge, so it contains a leaf of $T$ and has chords to both neighbouring layers. At least one of these is complete, since $m\ge4$. If the damaged layers are not next to each other, both are complete, and the piece joins them.
+\end{itemize}
+So the graph stays connected, and the contraction is rigid.
+
+\emph{Traces.} Contract the tensors of one layer along $T$. This gives a matrix $M$ whose rows are labelled by the indices on the incoming chords and whose columns are labelled by the indices on the outgoing chords. The contraction along $G$ is $\Tr M$, and the contraction along $G_m$ is $\Tr M^m$. Let $M'$ be the matrix of the second family. Then $\Tr M^m=\Tr M'^m$ for all $m\geq4$. By a Vandermonde determinant these numbers determine the non-zero eigenvalues with their multiplicities. Hence $\Tr M=\Tr M'$.
+\end{proof}
+
+\section{Recovering the currents and the lattice}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{currents}]
+Let $n=2A$ run through the given even numbers with $A\ge5$. By Proposition~\ref{dist} the correlators of all differences $X_{e_d}-X_{e_r}$ agree for $V$ and $U$. The two-point function of $X_{e_1}-X_{e_2}$ is $2n\dim V_1/(z-w)^4$, so $\dim V_1=\dim U_1$. Proposition~\ref{network} gives isometries $g_z:V_1\to U_1$. The connected three-point function of the currents is a non-zero constant times $([a,b],c)/(z_{12}z_{13}z_{23})$. Hence $([a,b],c)=([g_{z_1}a,g_{z_2}b],g_{z_3}c)$ for all distinct $z_1,z_2,z_3\in I_0$. Choose distinct points along which $g_z$ converges to an isometry $g$. In the limit $([a,b],c)=([ga,gb],gc)$, so $g$ is an isomorphism of Lie algebras.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lattice}]
+Let $n=2A=2^b\ge16$ run through the given powers of two. By Lemma~\ref{boson} the replica functions agree, so $\dim (V_L)_1=\dim(V_{L'})_1$ by Theorem~\ref{currents}. The Lie algebra alone does not determine $L$. For example, there are at least ten million even unimodular lattices of rank $32$ without roots \cite[Corollary 5]{K}, and all of them have an abelian Lie algebra $V_1$ of dimension $32$. To see the charges, we replace the $n$ spheres by $n/2$ tori.
+
+\emph{Step 1: tori.} Fix real numbers $p_1<p_2<p_3<p_4$ and consider the curve
+\[
+ C(t):\quad w^{n}=\Bigl(\frac{(z-p_1)(z-p_2)}{(z-p_3)(z-p_4)}\Bigr)^{A}\prod_{i=1}^m\frac{z-z_i+t_i/2}{z-z_i-t_i/2}.
+\]
+We write $\Theta_L(C)$ for $\Theta_L(\Omega_C)$. For $t=0$ the curve $C(t)$ consists of $A$ copies of the torus $E:y^2=\prod_j(z-p_j)$. Let $u$ be the additive coordinate on $E$ with $z(-u)=z(u)$ and with periods $1$ and $\tau$, where $q=e^{2\pi i\tau}$ satisfies $0<q<1$. Let the $z_i$ be distinct points of an interval between two neighbouring $p_j$ on which $u$ is real. \emph{We claim that $\Theta_L(C(t))=\kappa\,\Theta_{L'}(C(t))$ for small $t$, with a constant $\kappa\neq0$.} Replace each $p_j$ by $A$ nearby points $p_j+sa_k$, $k=1,\dots,A$, of charge $+1$ for $j=1,2$ and $-1$ for $j=3,4$. This gives a replica curve of type $(n,2A+m)$, on which $L$ and $L'$ agree. As $s\to0$ it degenerates into $C(t)$ and four copies of the curve $B:w^{2A}=\prod_k(x-a_k)$, joined at nodes. The imaginary part of the period matrix grows without bound in the directions of the new necks \cite[Corollary 1.3]{HN}, so only terms without momentum through these necks survive. So $\Theta_L$ tends to $\Theta_L(C(t))\,\Theta_L(B)^4$. It remains to choose the $a_k$ with $\Theta_L(B)\Theta_{L'}(B)\ne0$. As both factors are analytic in the $a_k$, it is enough that neither vanishes identically. Let the $a_k$ collide in pairs, then the pairs in pairs, and so on, which is possible because $A$ is a power of two. Each pair splits off a curve $y^r=x(x-1)$, first with $r=n$. What remains is two curves like $B$, with half the exponent and half the number of points. By the same rule $\Theta_L(B)$ tends to a product of values at the curves $y^r=x(x-1)$ with $r=4,8,\dots,n$. Such a curve is $(2x-1)^2=1+4y^r$. It is hyperelliptic and its branch points lie on a circle. So it has a purely imaginary period matrix, and its theta series is a sum of positive numbers.
+
+Now use Lemma~\ref{boson} for the graph with one vertex for each torus and one vertex for each short interval. The torus is the sphere with coordinate $x=e^{2\pi iu}$, glued to itself at $0$ and $\infty$ with parameter $q$. The factor $H^d$ is the same for $L$ and $L'$. We need the lemma, an identity of power series, at the value of $q$ that belongs to $E$. Keep the marked points on the $x$-sphere and their local coordinates fixed, equal to $z-z_i$ at this value of $q$, and let $q$ vary. The marked points are $x=e^{\pm2\pi iu(z_i)}$. They are distinct and have $|x|=1$, so $1-q^kx/x'\ne0$ for any two of them, all $k\ge1$ and $|q|<1$.
+
+We claim that both sides are analytic in $q$ for $0<|q|<1$, for each coefficient in $t$. A coefficient of $F_L$ involves only finitely many states at the intervals. So it is a finite combination of products of traces $\Tr(\prod_ia_i(x_i)\,q^{L_0})$ over $V_L$. Every state in $V_L$ is a combination of coefficients in the expansion of products of exponentials $e^\alpha$, $\alpha\in L$, at nearby points, so we may take the $a_i$ to be exponentials $e^{\alpha_i}$ at distinct points near the unit circle. Then the trace is, up to a factor independent of $q$, a product of powers of $1-q^k$ and $1-q^kx_i/x_j$ with $k\ge1$, times $\sum_{\lambda\in L}q^{(\lambda,\lambda)/2}\prod_ix_i^{(\lambda,\alpha_i)}$. This converges for $|q|<1$ as long as no factor $1-q^kx_i/x_j$ vanishes. The same formula without the sum over $\lambda$ covers $H$. For $\Theta_L$, a given power of $t$ involves only finitely many momenta through the necks at the intervals. The coefficients of the periods in $t$ are analytic in $q$ as long as the torus is smooth and the marked points are distinct on it, and the sum over the momenta around the tori converges like $\sum_\lambda q^{(\lambda,\lambda)/2}$. This proves the claim. The two sides agree near $q=0$, so they agree at the value of $q$ that belongs to $E$. Dividing by the value at $t=0$ and taking the coefficient of $\prod t_i^2$, we see that the normalized correlators $\vev{Y(z_1)\cdots Y(z_m)}$ on $A$ copies of $E$ agree for $L$ and $L'$. On $E$ these are thermal traces $\Tr(\cdots q^{L_0})/\Tr q^{L_0}$. Proposition~\ref{dist} uses only local products of fields, so it applies here as well.
+
+\emph{Step 2: isometries.} Let $j_a(u)$ be the currents on the $a$-th torus. The sheets $a$ and $a+A$ are the points $u$ and $-u$ of this torus. So their currents are $u'(z)j_a(u)$ and $-u'(z)j_a(-u)$, and for $0<d<A/2$
+\[
+ X_{e_d}-X_{e_{A-d}}=u'(z)^2\sum_{a\in\Z/A}D_a\cdot D_{a+d},\qquad D_a=j_a(u)+j_a(-u),\quad D_{a+A}=-D_a .
+\]
+Correlators of an odd number of $D$'s vanish by the symmetry $u\mapsto-u$ of the torus, which takes $D$ to $-D$. The other correlators of $D$ have poles only at $u_i=\pm u_j$, up to periods. So they are continuous at distinct points of the interval, and they are real for the compact real form. Hence Proposition~\ref{network} applies to $\varphi=D$ with $M=A$. It gives isometries $g_u:V_1\to V'_1$ that match the connected correlators $C_k$ of $D$ for $k\ge3$. Here and below $V=V_L$, $V'=V_{L'}$, and $V_1$ stands for its compact real form.
+
+\emph{Step 3: a common Cartan subalgebra.} As $u'\to u$, the product $D(u)D(u')$ has the simple pole $[a,b]$ in the field $B(u)=j(u)-j(-u)$. The two-point function of $B$ is $2(\wp(u-v)-\wp(u+v))$ times the invariant form, and it is not zero for $u\ne v$ in the interval. The double poles drop out of connected correlators. Here $C_4(a@u,\dots)$ is the component of $C_4$ along $a,b,x,y\in V_1$ at the points shown. So, up to a universal non-zero factor depending on $u,v$,
+\begin{equation}\label{residue}
+ \lim_{u'\to u,\;v'\to v}(u-u')(v-v')\,C_4(a@u,\,b@u',\,x@v,\,y@v')=([a,b],[x,y]),
+\end{equation}
+and before the limit the left side is continuous near $(u,u,v,v)$. For each $u\in I_0$ choose points $u_m\to u$ in $I_0$, $u_m\ne u$, such that $g_{u_m}$ converges to an isometry $G_u$. Applying \eqref{residue} to both theories gives
+\[
+ ([a,b],[x,y])=([g_ua,G_ub],[g_vx,G_vy])=([G_ua,G_ub],[g_vx,G_vy]).
+\]
+By Theorem~\ref{currents} the algebras $V_1$ and $V_1'$ are isomorphic, so both sides have rank $\dim[V_1',V_1']$ as bilinear forms, and the elements $[g_vx,G_vy]$ span $[V_1',V_1']$. Hence $[g_ua-G_ua,G_ub]=0$ for all $a,b$, so $g_ua-G_ua$ is central. Therefore
+\[
+ ([g_ua,g_ub],[g_vx,G_vy])=([a,b],[x,y]).
+\]
+Fix $v$. Then $[g_ua,g_ub]$ is the same for all $u\in I_0\setminus\{v\}$, and it vanishes when $[a,b]=0$. Fix $u_0$ and let $S=g_{u_0}^{-1}g_u$. This isometry satisfies $[Sa,Sb]_0=[a,b]_0$ for the compact Lie bracket $[a,b]_0=g_{u_0}^{-1}[g_{u_0}a,g_{u_0}b]$. By invariance of the form, $S^{\mathsf T}\ad_0(x)\,S=\ad_0(x)$, so $S$ commutes with the adjoint action. The simple ideals are irreducible and pairwise inequivalent under this action, also after complexification. So $S$ is $\pm1$ on each of them and preserves the centre. Let $\h\subset V_1$ be a Cartan subalgebra. It has dimension $d$ and is abelian for $[\,,]_0$ too, so it is also a Cartan subalgebra for this bracket, and $S\h=\h$. (Both Lie algebras have rank $d$.) So $g_u\h=\h'$ for all $u\in I_0\setminus\{v\}$, where $\h'$ is a Cartan subalgebra of $V_1'$.
+
+\emph{Step 4: the charges.} For $k\ge3$ and $a_1,\dots,a_k\in\h$ the function $C_k(a_1@u_1,\dots,a_k@u_k)$ has no poles, so it is constant. Averaging over closed paths replaces each $D$ by twice the zero mode of the current. All Cartan subalgebras are conjugate, so we may take $\h=L\otimes\R$. Then, up to the $k$-th power of a constant that is the same for both lattices, $C_k$ is the $k$-th cumulant of a random vector $P\in L$ that takes the value $\ell$ with probability proportional to $q^{(\ell,\ell)/2}$, since the oscillators carry no charge. Choose distinct points $u\in I_0$ along which $g_u|_\h$ converges to an isometry $G:\h\to\h'$. Then all cumulants of order $k\ge3$ of $GP$ and $P'$ agree. Let $\phi(x)=\mathbb E\,e^{i(x,P)}$, which is an entire even function. So
+\[
+ \phi_L(x)=e^{-Q(x)/2}\,\phi_{L'}(Gx)
+\]
+for some quadratic form $Q$. We have $|\phi|\le1$, and $\phi_L=1$ on $2\pi L$. For $x\in2\pi L$ this gives $e^{-Q(x)/2}\geq1$, so $Q\le0$ on $L$, hence everywhere by scaling and density. For $Gx\in2\pi L'$ it gives $e^{-Q(x)/2}\le1$, so $Q\ge0$ everywhere. So $Q=0$. Finally, $\phi_L(x)=1$ exactly when $(x,\ell)\in2\pi\Z$ for all $\ell\in L$, that is, for $x\in2\pi L$, since $L$ is unimodular. Hence $GL=L'$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cors}]
+(a) If $U$ has the same replica functions as $V_L$, then $U_1\cong(V_L)_1$ by Theorem~\ref{currents}, and its Lie rank is $c$. For holomorphic theories the effective central charge equals $c$. So $U$ is a lattice theory $V_{L'}$ by Dong and Mason \cite[Theorem 3]{DM1}. By Lemma~\ref{boson}, $L$ and $L'$ agree on the replica curves, so $L\cong L'$ by Theorem~\ref{lattice}. (b) At $c=24$ the Lie algebra $V_1$ is $0$ or one of $70$ others \cite[Theorem 6.3]{ELMS}, and it determines $V$ if it is not $0$ \cite[Introduction]{ELMS}. The theories on the list are unitary, by \cite{CGGH} if $V_1\ne0$ and by \cite{DL} for the moonshine module. Apply Theorem~\ref{currents}.
+\end{proof}
+
+\section{Four intervals at order three}\label{sec:four}
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+Write $\fh_{abc}=if_{abc}$, so that $J^aJ^b\sim\delta_{ab}z^{-2}+\fh_{abc}J^cz^{-1}$. Repeated indices are summed. In both theories every simple ideal has level one and $h=h^\vee=30$, and $\dim V_1=496$. Let $\Delta$ denote the value for $E_8\oplus E_8$ minus the value for $D_{16}^+$.
+
+\emph{The insertion.} For $n=3$ the term of weight $3$ is $\Phi^{(3)}=c_0(\Psi+\Psi')$ with $c_0=\frac{i}{81\sqrt3}$ and
+\[
+ \Psi=\fh_{abc}J_1^aJ_2^bJ_3^c,\qquad \Psi'=\tfrac12\sum_{(i,j)=(1,2),(2,3),(3,1)}(\partial J_i\cdot J_j-J_i\cdot\partial J_j).
+\]
+This follows as in Lemma~\ref{second} from the three-point function $\fh_{abc}/(w_{12}w_{13}w_{23})$ and from the next order of the two-point function. A state of weight $3$ on one sheet does not contribute, because the Schwarzian derivative is even in $\xi$.
+
+\emph{Small diagrams cancel.} Every contraction with at most six factors $\fh$ has the same value in both theories. To see this, reduce it: loops at a vertex vanish, a double edge gives $-2h$, and a triangle gives a multiple of $h\fh$. A cubic graph with at most six vertices and no loops, double edges or triangles is $K_{3,3}$. Its value is $0$, because exchanging two vertices on one side reverses three signs. So the value depends only on $h$ and $\dim V_1$.
+
+A sphere correlator of $k\geq2$ currents has at most $k-2$ factors $\fh$. So only two kinds of terms can have more than six factors. The first has four insertions $\Psi$, and at least two of the three sheets contribute two factors $\fh$ each. The second has three insertions $\Psi$ and one $\Psi'$, and both sheets with four currents contribute two factors each. (With two or more insertions $\Psi'$ there are at most six.)
+
+\emph{The four-point function.} With $\mathsf A=\fh_{12e}\fh_{34e}$ and $\mathsf B=\fh_{13e}\fh_{42e}$, where $1,\dots,4$ stand for the four current indices, one sheet contributes
+\[
+ p\mathsf P+p'\mathsf P'+p''\mathsf P''+u\mathsf A+v\mathsf B,\qquad u=\frac1{z_{12}z_{14}z_{23}z_{34}},\quad v=\frac1{z_{13}z_{14}z_{23}z_{24}},
+\]
+where $\mathsf P,\mathsf P',\mathsf P''$ are the three pairings $\delta_{12}\delta_{34}$, $\delta_{13}\delta_{24}$, $\delta_{14}\delta_{23}$ and $p,p',p''$ are the products of the corresponding $z_{ij}^{-2}$. Let $\Lambda=\prod_{i<j}z_{ij}^{-2}$. Then
+\[
+ uv(u-v)=pv^2=p'u^2=p''(u-v)^2=\Lambda .
+\]
+
+\emph{The contractions.} Let $\mathcal T(\mathsf R,\mathsf S,\mathsf U)$ be the contraction of three four-index tensors, one per sheet, with four factors $\fh$, one per insertion. Let $K$ act on $V_1\otimes V_1$ by $K_{xy,zt}=\fh_{xzi}\fh_{yti}$, and put $G=K^2+hK$. The Jacobi identity gives
+\begin{gather*}
+ \mathcal T(\mathsf A,\mathsf A,\mathsf A)=\mathcal T(\mathsf B,\mathsf B,\mathsf B)=0,\\ \mathcal T(\mathsf A,\mathsf A,\mathsf B)=-\mathcal T(\mathsf A,\mathsf B,\mathsf B)=-\Tr(G^2K),\quad \mathcal T(\mathsf P,\mathsf B,\mathsf B)=\Tr G^2,
+\end{gather*}
+while $\mathcal T(\mathsf P,\mathsf A,\mathsf A)$ and $\mathcal T(\mathsf P,\mathsf A,\mathsf B)$ contain triangles and reduce to small diagrams. So the terms with four $\Psi$ contribute
+\[
+ 3uv(u-v)\,\Delta\mathcal T(\mathsf A,\mathsf A,\mathsf B)+3\cdot3\Lambda\,\Delta\Tr G^2=-3\Lambda\,\Delta\Tr(G^2K)+9\Lambda\,\Delta\Tr G^2 .
+\]
+In the second term there are three choices of the sheet with a pairing and three pairings. For the terms with $\Psi'$ at the fourth point, the contraction with $\mathsf A$ on one sheet and $\mathsf B$ on the other is $-\Tr(GK^2)=-\Tr G^2+h\Tr(GK)$, and $\Delta\Tr(GK)=0$ since it is small. With $z$-dependence $\frac{3}{z_{12}z_{13}z_{23}}\bigl((\partial_4u)v-u\,\partial_4v\bigr)=3\Lambda$ this gives $-3\Lambda\,\Delta\Tr G^2$. The four positions of $\Psi'$ give $-12\Lambda\,\Delta\Tr G^2$. The coefficient in the theorem is therefore
+\begin{equation}\label{deltaq}
+ -3\,c_0^4\,\Lambda\;\Delta\Tr\bigl(G^2(K+1)\bigr),\qquad c_0^4=\frac1{9\cdot81^4}.
+\end{equation}
+
+\emph{The numbers.} On an irreducible summand of $V_1\otimes V_1$ with Casimir eigenvalue $C$, normalized to $2h=60$ on the adjoint representation, $K$ is the scalar $\kappa=\frac12C-60$, and $K=0$ between different ideals. The summands are:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+algebra & dimension of the summand (with $\kappa$) & $\Tr(G^2(K+1))$\\
+\midrule
+$E_8$ & $1\,(-60),\ 248\,(-30),\ 3875\,(-12),\ 30380\,(0),\ 27000\,(2)$ & $-1\,848\,096\,000$\\
+$D_{16}$ & $1\,(-60),\ 496\,(-30),\ 527\,(-28),\ 35960\,(-4),\ 122264\,(0),\ 86768\,(2)$ & $-336\,407\,040$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each summand contributes its dimension times $(\kappa^2+30\kappa)^2(\kappa+1)$. So $\Delta\Tr(G^2(K+1))=-2\cdot1\,848\,096\,000+336\,407\,040=-3\,359\,784\,960$, and \eqref{deltaq} is $\frac{124436480}{4782969}\Lambda$.
+\end{proof}
+
+\step{Numerical results.} The coefficient can also be computed without Lie algebras, from the theta series on replica curves with short intervals. Extrapolation to length zero gives $26.01657673$, in agreement with $124436480/4782969=26.0165767329\ldots$. For three intervals at order $n=4$, also of genus $6$, we find numerically $\Theta_{E_8\oplus E_8}/\Theta_{D_{16}^+}-1\approx4.758\cdot10^{-4}$ when five end points are equally spaced on $[0,1]$ and the sixth is at infinity. The programs are in the folder \texttt{checks} that accompanies this paper.
+
+\section{Discussion}\label{sec:limits}
+
+Our argument rests on the tensor lemma (Lemma~\ref{tensor}): rigid networks alone determine a family of tensors up to rotations. The lemma is pure linear algebra. The geometry of the replica curves enters through Proposition~\ref{dist}, which separates the distances at which short intervals join two sheets. The proof uses networks of every size, and so arbitrarily many intervals and infinitely many orders. For a given pair much less can be enough: at $c=16$, four intervals at order three suffice.
+
+\step{Partition functions on all curves.} Carpi and Codogni attach to a holomorphic theory $V$ a section of a power of the Hodge bundle on the moduli space of curves \cite[Theorem 1.1]{CC}. For lattice theories this section is the theta series \cite[Theorem 7.4 and Proposition 7.6]{CC}, and by Lemma~\ref{boson} it agrees with $R_V$ on replica curves, up to a factor that depends only on $c$ and the curve.
+
+\step{Gravity.} In a theory with a gravity dual, currents correspond to gauge fields in the bulk, and the lattice to the allowed charges. At $c=16$ the entanglement of two regions misses this information, and the entanglement of four regions sees it. It would be interesting to know whether many boundary regions play the same role when the bulk is classical.
+
+\step{Open questions.}
+\begin{enumerate}[label=\arabic*.]
+\item Do the replica functions determine every holomorphic theory? Theorem~\ref{currents} uses the currents. We return to this question in separate work. For partition functions on all curves, the corresponding statement is the Reconstruction Conjecture of Carpi and Codogni \cite[Conjecture 1.3]{CC}.
+\item How many intervals, and which orders, are enough to separate two given lattices?
+\item Can the difference for three intervals at order four be computed exactly, as in Theorem~\ref{four}?
+\item What do two intervals see at $c=24$? For lattice theories they see only the number of roots, by Codogni's theorem \cite[Theorem 6.1]{C}. We expect that for all $71$ theories on Schellekens' list they see only $\dim V_1$, which takes $30$ values.
+\item How much of this information survives in the von Neumann entropy, the limit $n\to1$?
+\end{enumerate}
+
+\begin{thebibliography}{ELMSS}\small\enlargethispage{2\baselineskip}\setlength{\itemsep}{0pt}
+\bibitem[B]{BB} J. Bernatska, \emph{General derivative Thomae formula for singular half-periods}, Lett. Math. Phys. (2020), doi:10.1007/s11005-020-01315-8; arXiv:1904.09333.
+\bibitem[CaC]{CaC} P. Calabrese and J. Cardy, \emph{Entanglement entropy and quantum field theory}, J. Stat. Mech. (2004), P06002; arXiv:hep-th/0405152.
+\bibitem[CCT]{CCT} P. Calabrese, J. Cardy and E. Tonni, \emph{Entanglement entropy of two disjoint intervals in conformal field theory II}, J. Stat. Mech. (2011), P01021; arXiv:1011.5482.
+\bibitem[CC]{CC} S. Carpi and G. Codogni, \emph{Vertex operator algebras, partition functions and Teichm\"uller modular forms}, arXiv:2605.26972v1 (2026).
+\bibitem[CGGH]{CGGH} S. Carpi, T. Gaudio, L. Giorgetti and R. Hillier, \emph{Haploid algebras in $C^*$-tensor categories and the Schellekens list}, Comm. Math. Phys. 402 (2023), 169--212; arXiv:2211.12790.
+\bibitem[C]{C} G. Codogni, \emph{Hyperelliptic Schottky problem and stable modular forms}, Doc. Math. 21 (2016), 445--466; arXiv:1306.1183.
+\bibitem[CSB]{CSB} G. Codogni and N. I. Shepherd-Barron, \emph{The non-existence of stable Schottky forms}, Compos. Math. 150 (2014), 679--690; arXiv:1112.6137.
+\bibitem[CTT]{CTT} A. Coser, L. Tagliacozzo and E. Tonni, \emph{On R\'enyi entropies of disjoint intervals in conformal field theory}, J. Stat. Mech. (2014), P01008; arXiv:1309.2189.
+\bibitem[DL]{DL} C. Dong and X. Lin, \emph{Unitary vertex operator algebras}, J. Algebra 397 (2014), 252--277; arXiv:1308.2361.
+\bibitem[DM1]{DM1} C. Dong and G. Mason, \emph{Rational vertex operator algebras and the effective central charge}, Int. Math. Res. Not. (2004), 2989--3008; arXiv:math/0201318.
+\bibitem[DM2]{DM2} C. Dong and G. Mason, \emph{Holomorphic vertex operator algebras of small central charge}, Pacific J. Math. 213 (2004), 253--266; arXiv:math/0203005.
+\bibitem[ELMS]{ELMS} J. van Ekeren, C. H. Lam, S. M\"oller and H. Shimakura, \emph{Schellekens' list and the very strange formula}, Adv. Math. 380 (2021), 107567; arXiv:2005.12248.
+\bibitem[F]{Fay} J. D. Fay, \emph{Theta functions on Riemann surfaces}, Lecture Notes in Math. 352, Springer (1973).
+\bibitem[GV]{GV} M. R. Gaberdiel and R. Volpato, \emph{Higher genus partition functions of meromorphic conformal field theories}, J. High Energy Phys. 06 (2009), 048; arXiv:0903.4107.
+\bibitem[GSM]{GSM} S. Grushevsky and R. Salvati Manni, \emph{The superstring cosmological constant and the Schottky form in genus 5}, Amer. J. Math. 133 (2011), 1007--1027; arXiv:0809.1391.
+\bibitem[GHMR]{GHMR} D. J. Gross, J. A. Harvey, E. Martinec and R. Rohm, \emph{Heterotic string}, Phys. Rev. Lett. 54 (1985), 502--505.
+\bibitem[H]{Hea} M. Headrick, \emph{Entanglement R\'enyi entropies in holographic theories}, Phys. Rev. D 82 (2010), 126010; arXiv:1006.0047.
+\bibitem[HLR]{HLR} M. Headrick, A. Lawrence and M. Roberts, \emph{Bose--Fermi duality and entanglement entropies}, J. Stat. Mech. (2013), P02022; arXiv:1209.2428.
+\bibitem[HLW]{HLW} C. Holzhey, F. Larsen and F. Wilczek, \emph{Geometric and renormalized entropy in conformal field theory}, Nuclear Phys. B 424 (1994), 443--467; arXiv:hep-th/9403108.
+\bibitem[HN]{HN} X. Hu and C. Norton, \emph{General variational formulas for abelian differentials}, Int. Math. Res. Not. (2018), rny106; arXiv:1706.05366.
+\bibitem[K]{K} O. D. King, \emph{A mass formula for unimodular lattices with no roots}, Math. Comp. 72 (2003), 839--863; arXiv:math/0012231.
+\bibitem[LZ]{LZ} G. I. Lehrer and R. B. Zhang, \emph{The Brauer category and invariant theory}, J. Eur. Math. Soc. 17 (2015), 2311--2351; arXiv:1207.5889.
+\bibitem[MW]{MW} J. McNamara and Z. Wang, \emph{Wormholes as red herrings: reflection positivity and the reconstruction of unitary quantum field theories}, arXiv:2607.01322 (2026).
+\bibitem[P]{P} C. Poor, \emph{Schottky's form and the hyperelliptic locus}, Proc. Amer. Math. Soc. 124 (1996), 1987--1991.
+\bibitem[S]{Sch} A. N. Schellekens, \emph{Meromorphic $c=24$ conformal field theories}, Comm. Math. Phys. 153 (1993), 159--185; arXiv:hep-th/9205072.
+\bibitem[SB]{SB} N. I. Shepherd-Barron, \emph{Siegel modular forms and the gonality of curves}, arXiv:1306.6253.
+\bibitem[Sh]{Sh} Y. Shen, \emph{Finiteness and deformation rigidity of regular vertex operator algebras of CFT type}, preprint, \texttt{hexagonmath.org/2612.07761v2} (2026).
+\bibitem[TW]{TW} M. P. Tuite and M. Welby, \emph{General genus Zhu recursion for vertex operator algebras}, arXiv:1911.06596.
+\bibitem[Wa]{Wa} D. K. Wagner, \emph{On theorems of Whitney and Tutte}, Discrete Math. 57 (1985), 147--154.
+\bibitem[Wh]{Wh} H. Whitney, \emph{Congruent graphs and the connectivity of graphs}, Amer. J. Math. 54 (1932), 150--168.
+\end{thebibliography}
+\end{document}

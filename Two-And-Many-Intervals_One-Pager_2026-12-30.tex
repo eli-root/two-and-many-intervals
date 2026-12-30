@@ -1,0 +1,57 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,amsmath,tikz}\usetikzlibrary{arrows.meta}
+\usepackage[margin=2.1cm,top=1.5cm,bottom=1.3cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two intervals cannot tell E8xE8 from Spin(32)/Z2, and many intervals can: one-page summary},pdfauthor={Eli Root}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\pagestyle{empty}
+\newcommand{\h}[1]{\textbf{#1}\enspace\ignorespaces}
+\begin{document}
+\begin{center}{\Large\bfseries Two intervals cannot tell $E_8\times E_8$ from $\mathrm{Spin}(32)/\mathbb Z_2$,\\[2pt] and many intervals can}\\[6pt] Eli Root, 30 December 2026. One-page summary\end{center}
+We prove that the vacuum R\'enyi entropies of two intervals, at every integer order $n\ge2$, are the same for the $E_8\times E_8$ and $\mathrm{Spin}(32)/\mathbb Z_2$ chiral conformal field theories, and that the entropies of four intervals tell the two apart, at order 3. More generally, the entropies of arbitrarily many intervals, at orders running through infinitely many powers of two, determine every theory built from an even unimodular lattice.
+
+\h{Why it matters.} The two theories, named after the gauge groups of the supersymmetric heterotic strings, have the same spectrum. Headrick, Lawrence and Roberts (2013) asked how much of a theory can be learned from the entropies of several intervals. For chiral theories built from even unimodular lattices, the answer is everything. For every unitary holomorphic theory, the entropies at infinitely many even orders fix at least the Lie algebra of currents and its levels. This separates all 71 theories on Schellekens' list at central charge 24.
+
+\begin{center}\resizebox{.70\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=5pt]},font=\sffamily,
+  axis/.style={line width=.8pt,gray!75!black},
+  iv/.style={line width=3.2pt,blue!60!black},
+  ivs/.style={line width=1.1pt,blue!60!black},
+  dot/.style={circle,fill=blue!60!black,inner sep=1.4pt},
+  vx/.style={circle,draw,line width=.8pt,fill=white,minimum size=17pt,inner sep=0pt,font=\sffamily\footnotesize}]
+ \node[right,font=\sffamily\bfseries\small] at (-0.2,4.0) {a. What the entropies of $E_8\times E_8$ and $\mathrm{Spin}(32)/\mathbb Z_2$ show};
+ \draw[axis] (0,3.1)--(5.6,3.1); \draw[iv] (1.0,3.1)--(2.0,3.1); \draw[iv] (3.3,3.1)--(4.6,3.1);
+ \node[right,font=\sffamily\small] at (6.0,3.1) {two intervals: equal at every order $n$};
+ \draw[axis] (0,2.3)--(5.6,2.3); \foreach \a/\b in {.4/1.0,1.7/2.4,3.1/3.7,4.5/5.2} {\draw[iv] (\a,2.3)--(\b,2.3);}
+ \node[right,font=\sffamily\small] at (6.0,2.3) {four intervals: different at order $n=3$};
+ \begin{scope}[yshift=-3.1cm]
+ \node[right,font=\sffamily\bfseries\small] at (-0.2,4.0) {b. Why many intervals see more};
+ \foreach \s/\y in {1/3.0,2/2.1,3/1.2,4/0.3} {\draw[axis] (1.1,\y)--(6.1,\y); \node[left,font=\sffamily\footnotesize] at (1.05,\y) {copy $\s$};}
+ \foreach \x/\a/\b in {1.6/3.0/2.1,2.4/3.0/1.2,3.2/3.0/0.3,4.0/2.1/1.2,4.8/2.1/0.3,5.6/1.2/0.3}
+  {\draw[ivs] (\x,\a)--(\x,\b); \node[dot] at (\x,\a) {}; \node[dot] at (\x,\b) {};}
+ \draw[->,line width=.9pt] (6.9,1.65)--(8.0,1.65);
+ \begin{scope}[xshift=10.6cm,yshift=1.25cm]
+  \coordinate (a) at (0,1.85); \coordinate (b) at (-1.75,-1.0); \coordinate (c) at (1.75,-1.0); \coordinate (d) at (0,0.05);
+  \foreach \p/\q in {a/b,a/c,a/d,b/c,b/d,c/d} \draw[ivs] (\p)--(\q);
+  \node[vx] at (a) {$1$}; \node[vx] at (b) {$2$}; \node[vx] at (c) {$3$}; \node[vx] at (d) {$4$};
+ \end{scope}
+ \node[font=\sffamily\footnotesize] at (3.6,-0.35) {one term: each short interval joins two copies};
+ \node[font=\sffamily\footnotesize] at (10.6,-0.35) {the network they form};
+ \end{scope}
+\end{tikzpicture}}\end{center}
+
+\h{The idea.} The order-$n$ entropy uses $n$ copies of the theory, glued along the intervals. A short interval acts as a sum of terms, and the leading ones join two copies by a product of currents, the fields of weight one. With many short intervals we can pick out which two copies each interval joins, and so build networks. Each vertex of a network is a correlator of currents on one copy, and each line is a summed index. We prove (the tensor lemma, Lemma 10) that networks which stay connected when any two vertices are removed fix the correlators up to rotations of the currents among themselves. These give the Lie algebra of currents. To find the lattice, some of the intervals join the copies in pairs into tori. On a torus states of every charge run around the loop, the currents measure these charges, and the charges are the vectors of the lattice.
+
+\h{Two intervals.} Here the glued surface is hyperelliptic. On such surfaces the two theories have equal partition functions, by a theorem of Poor (1996). The paper gives a short direct proof.
+
+\h{Four intervals.} At order three the two partition functions, normalized to $1$ for short intervals, differ in their Taylor series in the lengths $t_i$ of the intervals. With centres $z_i$, the coefficient of $t_1^3t_2^3t_3^3t_4^3$ in the difference ($E_8\times E_8$ minus $\mathrm{Spin}(32)/\mathbb Z_2$) is
+\[
+ \frac{124436480}{4782969}\prod_{i<j}\frac1{(z_i-z_j)^2}\,.
+\]
+We computed it exactly from the Lie algebras, and a separate numerical computation from theta series gives $26.01657673$ for the number in front, in agreement.
+
+\h{What it rests on.} The theorems are about partition functions on the glued surfaces, and the replica trick links them to entropies. The proof for many intervals rests on the tensor lemma and uses arbitrarily many intervals and infinitely many orders.
+
+\h{Earlier work.} If all Riemann surfaces are allowed, Codogni and Shepherd-Barron (2014) proved that partition functions separate any two of these lattices, and Carpi and Codogni (2026) that they determine these theories among all unitary holomorphic ones. Our result shows that the surfaces that come from intervals are enough.
+
+\h{AI use.} AI systems found, proved and cross-checked these results under the author's direction. No human expert has checked them yet.
+\end{document}
